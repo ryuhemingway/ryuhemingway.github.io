@@ -6,15 +6,18 @@ Static and hand-written. No framework, no build step, no JavaScript, no tracking
 
 ```
 index.html      the whole page
-styles.css      dark document styling and the night-sky layer, ~840 lines
+styles.css      the whole design: tokens, the night-sky layer, panels, print, ~1,000 lines
 favicon.svg
 assets/
   Ryu-Hemingway-Resume.pdf
   img/          Ghost screenshots, cropped to the app window (jpg + webp),
                 two figures from the Huffman coding research paper (png),
                 and four generated star tiles, stars-*.svg (~28 KB together)
-  media/        two demo videos: Milky Way (tool action) and golden retriever
-                (local small model), each behind a poster frame
+  fonts/        Instrument Serif (regular, italic), Geist and Geist Mono, latin
+                woff2 subsets (~106 KB together), self-hosted, OFL licensed
+  media/        the 30-second Ghost video (with sound) and two silent demos:
+                Milky Way (tool action) and golden retriever (local small model),
+                each behind a poster frame
 tools/
   starfield.py  regenerates the star tiles; seeded, so the sky is reproducible
 ```
@@ -26,11 +29,20 @@ Screenshots ship as `<picture>` with a WebP source and a JPEG fallback. The demo
 
 Ordered for a recruiter's first skim, with the engineering detail further down:
 
-1. Availability, a one-sentence specialty, and four proof numbers, all above the fold at 1440×900
+1. Availability, name, degree and specialty, four proof numbers and the actions, all above the
+   fold at 1440×900. A sticky top bar carries the section links and the résumé
 2. Experience, job title first (Leadway, then Integrated Agentics)
 3. Projects: Ghost summary, demo, four highlights, then the full engineering deep dive in a
    `<details>` block, which saves about 3,000 px of scrolling
 4. Research, Skills, Education & background, Contact
+
+## Type and layout
+
+Display type is Instrument Serif, body type Geist, labels Geist Mono: the same families as the
+Ghost site, so the portfolio and the product read as one hand. They are self-hosted from
+`assets/fonts/` with `font-display: swap`, so the page still makes no third-party request.
+One centred column (1160 px max) replaced the old left rail. Jobs, the Ghost project and the
+deep dive sit on glass panels; the Ghost card carries a hairline gradient border.
 
 ## The sky
 
@@ -63,22 +75,23 @@ Live at `https://ryuhemingway.github.io` within a minute or two. After that, upd
 
 Every number on the page traces to something checkable. Most come from `METRICS.md` in the Ghost
 repo, which `script/metrics.sh` generates from the working tree; the rest are re-derived by the
-commands below. Exact counts are used where a generated source exists (`2,141` tests, `80` tools),
-rounded down where the number drifts release to release (`108,000+` lines).
-Last re-derived **19 September 2026** against Ghost 3.8.0 (commit `952ff29`).
+commands below. Exact counts are used where a generated source exists (`2,334` tests, `80` tools),
+rounded down where the number drifts release to release (`124,000+` lines).
+Last re-derived **29 September 2026** against Ghost 4.0.0. 4.0.0 shipped from an uncommitted
+working tree, so there is no commit hash to cite; re-derive against the next release commit.
 
 | Claim                                                                                     | How to re-check                                                                                                                                                                                             |
 | ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 108,000+ lines / 245 files                                                                | `find Sources -name '*.swift' \| wc -l`, then `find Sources -name '*.swift' -exec cat {} + \| wc -l` (108,763)                                                                                              |
+| 124,000+ lines / 279 files                                                                | `find Sources -name '*.swift' \| wc -l`, then `find Sources -name '*.swift' -exec cat {} + \| wc -l` (124,133)                                                                                              |
 | 80 tools                                                                                  | `manifest("ghost_*"` entries in `Sources/Ghost/Services/GhostCapabilityHarness.swift`. Count the manifest, not `ghost_*` string literals, which include aliases and references and come to 88               |
-| 2,141 tests across 127 files                                                              | `@Test` count in `Tests/`; also the "Unit tests" row of Ghost's generated `METRICS.md`                                                                                                                      |
+| 2,334 tests across 146 files                                                              | `@Test` count in `Tests/`; also the "Unit tests" row of Ghost's generated `METRICS.md`                                                                                                                      |
 | 8 providers + BYO CLI                                                                     | cases in `Sources/Ghost/Models/GhostProvider.swift`                                                                                                                                                         |
-| Version 3.8.0, September 2026                                                             | `VERSION` in the Ghost repo; `gh release list --repo ryuhemingway/Ghost-App`                                                                                                                                |
+| Version 4.0.0, September 2026                                                             | `VERSION` in the Ghost repo; `gh release list --repo ryuhemingway/Ghost-App`                                                                                                                                |
 | 14 intent kinds, 4 risk tiers, CI-regenerated metrics                                     | the "Intent kinds" and "Tool risk tiers" rows of Ghost's `METRICS.md`, produced by `script/metrics.sh`. Line coverage currently reports `n/a` and is no longer claimed on the page                          |
 | ~250 ms of blocked UI before retrieval moved off the main thread                          | self-measured during the 2026-08 daily-use audit; **no generated source in the Ghost repo** — do not move this figure onto the résumé or anywhere it would be read as a re-derived metric                   |
-| Roughly thirty document and source-code formats                                           | `readableExtensions` in `Sources/Ghost/Services/GhostDocumentText.swift` (32 as of Ghost 3.8.0)                                                                                                             |
+| Roughly thirty document and source-code formats                                           | `readableExtensions` in `Sources/Ghost/Services/GhostDocumentText.swift` (32 as of Ghost 4.0.0)                                                                                                             |
 | Graduating April 2028                                                                     | Northeastern program record                                                                                                                                                                                 |
-| Leadway International, B2B wholesale distributor (PostgreSQL hybrid retrieval, vendor-run item-master export, no ERP write access) | my own engagement; matches the 2027 résumé. Client revenue, internal operational percentages and the ERP product name are deliberately **not** published here at the client's expense. Keep the page to my own engineering work |
+| Leadway International, B2B wholesale distributor, role level only | my own engagement. Client revenue, internal operational percentages, the ERP product name and who approved the work are **not** published. Since the 2026-09-28 contract the application architecture is confidential too, so the page carries the problem, entity resolution, the review queue and evaluation, and nothing about the data path or retrieval design. Restore any of it only with the client's written OK. The old "vector similarity results are fused" line described something that was never built and is gone from the page and from Skills |
 | 244 lessons, execution-based grading                                                      | `counts.total` in `curriculum/_index.json` and `tests/test_execution_grading.py` in the curriculum repo (private). Say "lessons", not "authored lessons": only 74 of the 244 are authored, 170 are migrated |
 | Huffman figures and claims                                                                | figures in the paper repo `ryuhemingway/Lossless-Data-Compression-Research---Huffman-Coding-Algorithm`; reproduce with `empirical_analysis.py`, seed 42                                                     |
 | Small-model claims (schema narrowing, KV-prefix reuse, streaming fallback, vision gating) | `GhostLocalToolSelector` and `DirectAPIClient+ToolLoops.swift` in the Ghost source                                                                                                                          |

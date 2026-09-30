@@ -22,7 +22,7 @@
     />
     <meta
       property="og:description"
-      content="Tool harnesses, local retrieval and model routing. Shipped Ghost, a notarized macOS AI assistant: 108,000+ lines of Swift, 80 permission-gated tools, 2,141 tests. Sole engineer."
+      content="Tool harnesses, local retrieval and model routing. Shipped Ghost, a notarized macOS AI assistant: 124,000+ lines of Swift, 80 permission-gated tools, 2,334 tests. Sole engineer."
     />
     <meta
       property="og:image"
@@ -48,12 +48,21 @@
 
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="favicon.svg" />
-    <link rel="stylesheet" href="styles.css" />
     <link
       rel="preload"
-      as="image"
-      href="assets/media/ghost-milky-way-poster.jpg"
+      as="font"
+      type="font/woff2"
+      href="assets/fonts/InstrumentSerif-normal-400.woff2"
+      crossorigin
     />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="assets/fonts/Geist-normal-300-700.woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="styles.css" />
 
     <script type="application/ld+json">
       {
@@ -104,83 +113,57 @@
     <!-- the night sky: one fixed, decorative layer behind the page -->
     <div class="sky" aria-hidden="true"></div>
 
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="#main">
+          <span class="brand-mark" aria-hidden="true">RH</span>
+          <span class="brand-name">Ryu Hemingway</span>
+        </a>
+        <nav class="nav" aria-label="Sections">
+          <a href="#experience">Experience</a>
+          <a href="#projects">Projects</a>
+          <a href="#research">Research</a>
+          <a href="#skills">Skills</a>
+          <a href="#background">Education</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <a
+          class="btn btn-primary btn-sm"
+          href="assets/Ryu-Hemingway-Resume.pdf"
+          target="_blank"
+          rel="noopener"
+          >Résumé</a
+        >
+      </div>
+    </header>
+
     <div class="layout">
-      <header class="rail">
-        <div class="rail-inner">
-          <h1>Ryu Hemingway</h1>
-          <p class="role">Software &amp; AI engineering<br />San Jose, CA</p>
-
-          <nav class="nav" aria-label="Sections">
-            <a href="#experience">Experience</a>
-            <a href="#projects">Projects</a>
-            <a href="#research">Research</a>
-            <a href="#skills">Skills</a>
-            <a href="#background">Education</a>
-            <a href="#contact">Contact</a>
-          </nav>
-
-          <p class="rail-cta">
-            <a
-              class="btn btn-primary"
-              href="assets/Ryu-Hemingway-Resume.pdf"
-              target="_blank"
-              rel="noopener"
-              >Résumé (PDF)</a
-            >
-          </p>
-
-          <ul class="rail-links">
-            <li>
-              <a href="mailto:hemingwayrb@gmail.com">hemingwayrb@gmail.com</a>
-            </li>
-            <li>
-              <a
-                href="https://github.com/ryuhemingway"
-                target="_blank"
-                rel="noopener noreferrer"
-                >GitHub</a
-              >
-            </li>
-            <li>
-              <a
-                href="https://linkedin.com/in/ryuhemingway"
-                target="_blank"
-                rel="noopener noreferrer"
-                >LinkedIn</a
-              >
-            </li>
-          </ul>
-
-          <p class="rail-note">
-            <strong
-              >Seeking a Spring or Summer 2027 software or AI engineering internship.</strong
-            >
-            MS Computer Science candidate at Northeastern University, Align
-            program, Silicon Valley. Graduating April 2028.
-          </p>
-        </div>
-      </header>
-
       <main id="main">
         <!-- ── Introduction: who, what, proof, one click to the résumé ── -->
-        <section id="statement" aria-label="Introduction">
+        <section id="statement" class="hero" aria-label="Introduction">
           <p class="status">
             <span class="dot" aria-hidden="true"></span>Open to Spring or Summer 2027 software and AI engineering internships
+          </p>
+          <p class="kicker">
+            Software &amp; AI engineering · San Jose, CA · Graduating April 2028
+          </p>
+          <h1>Ryu Hemingway</h1>
+          <p class="tagline">
+            MS Computer Science at Northeastern University, specializing in
+            <em>agentic AI workflows</em>, retrieval-augmented generation (RAG)
+            pipelines, LLM tool calling, and frontier and local model
+            integration.
           </p>
           <p class="statement">
             I build the engineering layer around language models: agentic tool
             calling, retrieval-augmented generation (RAG), routing between
             frontier and local models, and the evaluation and permission checks
-            that make an agent safe to run.
-          </p>
-          <p class="statement-sub">
-            I designed, built and sell <a href="#ghost">Ghost</a>, a signed and
-            notarized macOS AI assistant, as its sole engineer. I am also the
-            part-time AI and software engineer on an
+            that make an agent safe to run. I designed, built and sell
+            <a href="#ghost">Ghost</a>, a signed and notarized macOS AI
+            assistant, as its sole engineer, and I am the part-time AI and
+            software engineer on an
             <a href="#leadway">LLM order-intake and retrieval pipeline</a> at a
-            B2B wholesale distributor. Master of Science in Computer Science at
-            Northeastern University in San Jose, California, graduating April
-            2028.
+            B2B wholesale distributor.
           </p>
 
           <ul class="proof" aria-label="Ghost, by the numbers">
@@ -191,14 +174,14 @@
               >
             </li>
             <li>
-              <b>108,000+</b
+              <b>124,000+</b
               ><span>lines of Swift, written as the sole engineer</span>
             </li>
             <li>
               <b>80</b
               ><span>permission-gated tools across four risk tiers</span>
             </li>
-            <li><b>2,141</b><span>tests across 127 files</span></li>
+            <li><b>2,334</b><span>tests across 146 files</span></li>
           </ul>
 
           <p class="actions">
@@ -223,13 +206,23 @@
               rel="noopener noreferrer"
               >GitHub</a
             >
+            <a
+              class="btn"
+              href="https://linkedin.com/in/ryuhemingway"
+              target="_blank"
+              rel="noopener noreferrer"
+              >LinkedIn</a
+            >
             <a class="btn" href="mailto:hemingwayrb@gmail.com">Email me</a>
           </p>
         </section>
 
         <!-- ── Experience ──────────────────────────────────────── -->
         <section id="experience">
-          <h2>Experience</h2>
+          <header class="section-head">
+            <span class="eyebrow">01</span>
+            <h2>Experience</h2>
+          </header>
 
           <article class="job" id="leadway">
             <h3 class="job-title">
@@ -262,13 +255,6 @@
                 never guesses.
               </li>
               <li>
-                <b>Hybrid retrieval over the catalog</b>
-                Postgres full-text and vector similarity results are fused and
-                reranked. Hard attribute filters keep a near-miss on flavor or
-                pack type out of the candidates, and each account's past orders
-                act as a disambiguation signal.
-              </li>
-              <li>
                 <b>Evaluation written before the build</b>
                 Extraction accuracy and review-queue rate are measured against a
                 held-out set of historical orders, and the pilot has an accuracy
@@ -279,20 +265,7 @@
             <dl class="spec">
               <div>
                 <dt>Stack</dt>
-                <dd>
-                  Python, Anthropic Claude API, PostgreSQL, hybrid retrieval,
-                  structured output
-                </dd>
-              </div>
-              <div>
-                <dt>Data path</dt>
-                <dd>
-                  No write access to the ERP. The item master arrives as a
-                  vendor-run export, and output is a structured file for human
-                  import. The inference endpoint is a config value, so it can
-                  move to AWS Bedrock or Google Vertex AI inside the client's own
-                  tenant if data residency requires it.
-                </dd>
+                <dd>Python, Anthropic Claude API, structured output</dd>
               </div>
               <div>
                 <dt>Status</dt>
@@ -323,7 +296,10 @@
 
         <!-- ── Projects ────────────────────────────────────────── -->
         <section id="projects">
-          <h2>Projects</h2>
+          <header class="section-head">
+            <span class="eyebrow">02</span>
+            <h2>Projects</h2>
+          </header>
 
           <article id="ghost">
             <h3 class="project">Ghost, native macOS AI assistant</h3>
@@ -386,17 +362,16 @@
                   <div>
                     <dt>Scale</dt>
                     <dd>
-                      108,763 lines across 245 files · 80 permission-gated tools
-                      · 2,141 tests across 127 files · 8 model providers · 14
-                      intent kinds · 4 tool risk tiers. Every figure is
-                      regenerated from the working tree by
-                      <code>script/metrics.sh</code>.
+                      124,133 lines across 279 files · 80 permission-gated tools
+                      · 2,334 tests across 146 files · 8 model providers · 14
+                      intent kinds · 4 tool risk tiers, each counted from the
+                      source tree.
                     </dd>
                   </div>
                   <div>
                     <dt>Status</dt>
                     <dd>
-                      Shipped and maintained, version 3.8.0, September 2026. 20+ paying customers; every release since 2.0 traces to a user-reported issue.
+                      Shipped and maintained, version 4.0.0, September 2026. 20+ paying customers; every release since 2.0 traces to a user-reported issue.
                     </dd>
                   </div>
                 </dl>
@@ -456,6 +431,15 @@
 
             <h4>Engineering highlights</h4>
             <ul class="band band-2">
+              <li class="band-wide">
+                <b>Coding agents, in the notch</b>
+                An Agents tab watches every Claude Code, Codex and opencode
+                session on the Mac and brings their permission requests and
+                questions to the notch. A lead agent can hand self-contained
+                tasks to a subagent on another model, and each task records why
+                it was handed off, how long it ran, what it cost and which files
+                it changed.
+              </li>
               <li>
                 <b>Capability harness</b>
                 An on-device intent classifier picks one of fourteen intents
@@ -793,7 +777,10 @@ tool result
 
         <!-- ── Research ──────────────────────────────────────── -->
         <section id="research">
-          <h2>Research</h2>
+          <header class="section-head">
+            <span class="eyebrow">03</span>
+            <h2>Research</h2>
+          </header>
           <h3 class="project">Huffman coding, analyzed end to end</h3>
           <p class="lead">
             A CS5008 research paper on Huffman coding: the optimality proof, a
@@ -894,7 +881,10 @@ tool result
 
         <!-- ── Skills ──────────────────────────────────────────── -->
         <section id="skills">
-          <h2>Skills</h2>
+          <header class="section-head">
+            <span class="eyebrow">04</span>
+            <h2>Skills</h2>
+          </header>
           <dl class="spec">
             <div>
               <dt>Languages</dt>
@@ -914,7 +904,7 @@ tool result
               <dd>
                 Retrieval-augmented generation, multi-format document ingestion,
                 sentence-aware chunking, inverted indexes, BM25 ranking, SQLite
-                FTS5 full-text search, PostgreSQL full-text and vector search, hybrid retrieval with rank fusion and reranking, embeddings and semantic search,
+                FTS5 full-text search, embeddings and semantic search,
                 incremental index sync, entity resolution
               </dd>
             </div>
@@ -951,7 +941,10 @@ tool result
 
         <!-- ── Education and background ────────────────────────── -->
         <section id="background">
-          <h2>Education &amp; background</h2>
+          <header class="section-head">
+            <span class="eyebrow">05</span>
+            <h2>Education &amp; background</h2>
+          </header>
 
           <div class="split split-background">
             <div class="split-text">
@@ -960,7 +953,7 @@ tool result
                   <dt>2025–2028</dt>
                   <dd>
                     <strong>Northeastern University</strong>, Silicon Valley: MS
-                    Computer Science, Align program, GPA 3.75. Graduating April 2028. Coursework in data structures and algorithms, object-oriented design and discrete structures; in progress, algorithms and foundations of artificial intelligence.
+                    Computer Science, Align program, GPA 3.75. Graduating April 2028. Coursework in data structures and algorithms, object-oriented design and discrete structures; in progress, database management systems and foundations of artificial intelligence.
                   </dd>
                 </div>
                 <div>
@@ -1022,7 +1015,10 @@ tool result
 
         <!-- ── Contact ─────────────────────────────────────────── -->
         <section id="contact">
-          <h2>Contact</h2>
+          <header class="section-head">
+            <span class="eyebrow">06</span>
+            <h2>Contact</h2>
+          </header>
           <p>
             Available for a Spring or Summer 2027 internship, and glad to talk before then
             about harnesses, retrieval (RAG), evaluation, or getting local
