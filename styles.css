@@ -681,8 +681,8 @@ h3.project {
   margin-top: 0;
   font-size: clamp(1.9rem, 3.4vw, 2.7rem);
 }
-#research > h3.project {
-  margin-top: 0;
+#research article + article {
+  margin-top: clamp(4rem, 8vw, 6rem);
 }
 
 /* ── bands: equal cells, each opening with a bold lead-in ── */
@@ -813,6 +813,9 @@ h3.project {
 .split-aside p {
   color: var(--soft);
 }
+.wide-figure {
+  margin-top: 2rem;
+}
 .split-figures {
   display: grid;
   gap: 1.25rem;
@@ -826,7 +829,8 @@ figure {
 }
 figure video,
 figure picture img,
-figure > img {
+figure > img,
+figure > a > img {
   width: 100%;
   border-radius: var(--radius-sm);
   border: 1px solid var(--line-strong);

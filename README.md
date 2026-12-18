@@ -12,6 +12,7 @@ assets/
   Ryu-Hemingway-Resume.pdf
   img/          Ghost screenshots, cropped to the app window (jpg + webp),
                 two figures from the Huffman coding research paper (png),
+                the method diagram from the CS5100 pose-distillation report (png),
                 and four generated star tiles, stars-*.svg (~28 KB together)
   fonts/        Instrument Serif (regular, italic), Geist and Geist Mono, latin
                 woff2 subsets (~106 KB together), self-hosted, OFL licensed
@@ -94,6 +95,7 @@ working tree, so there is no commit hash to cite; re-derive against the next rel
 | Leadway International, B2B wholesale distributor, role level only | my own engagement. Client revenue, internal operational percentages, the ERP product name and who approved the work are **not** published. Since the 2026-09-28 contract the application architecture is confidential too, so the page carries the problem, entity resolution, the review queue and evaluation, and nothing about the data path or retrieval design. Restore any of it only with the client's written OK. The old "vector similarity results are fused" line described something that was never built and is gone from the page and from Skills |
 | 244 lessons, execution-based grading                                                      | `counts.total` in `curriculum/_index.json` and `tests/test_execution_grading.py` in the curriculum repo (private). Say "lessons", not "authored lessons": only 74 of the 244 are authored, 170 are migrated |
 | Huffman figures and claims                                                                | figures in the paper repo `ryuhemingway/Lossless-Data-Compression-Research---Huffman-Coding-Algorithm`; reproduce with `empirical_analysis.py`, seed 42                                                     |
+| 3D pose distillation (CS5100 team project): 3.27× / 3.94× batch-32 speed, 61.2 → 68.2 / 72.7 mm MPJPE, 62–67% MPJPE and 30–43% PA-MPJPE recovered, 0.56% of weights, ~9 min training | the README and `results/README.md` of `ParkerCai/fast-body-lora` (public, MIT) and the team's final report. The encoder diagnostic ("closed most of the gap") is in the report only, not committed to `results/`, so the page gives it without numbers. The team credit quotes the report's Team Member Contributions; never imply Ryu ran the training. The report's demo figure shows raw 3DPW camera frames of a real person and is deliberately **not** on the page (the repo's own demos use rendered poses) |
 | Small-model claims (schema narrowing, KV-prefix reuse, streaming fallback, vision gating) | `GhostLocalToolSelector` and `DirectAPIClient+ToolLoops.swift` in the Ghost source                                                                                                                          |
 | gemma-4-e2b, no API key, no network                                                       | the golden retriever demo in the Ghost README, filmed on LM Studio                                                                                                                                          |
 

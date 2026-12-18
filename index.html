@@ -781,6 +781,100 @@ tool result
             <span class="eyebrow">03</span>
             <h2>Research</h2>
           </header>
+          <article id="pose-lora">
+          <h3 class="project">Cross-resolution distillation for 3D human pose</h3>
+          <p class="lead">
+            A CS5100 team project with Parker Cai and Chen Yu. Shrinking the
+            input image makes Fast SAM 3D Body, a 1.29-billion-weight 3D human
+            pose model, up to 3.9 times faster on batched video, but less
+            accurate. We asked how much of that lost accuracy cheap training can
+            win back without adding anything to the model at inference.
+          </p>
+
+          <ul class="band">
+            <li>
+              <b>The trade</b>
+              Dropping the input from 512 to 256 or 224 pixels raised batch-32
+              throughput 3.27× and 3.94× on an RTX 5090, and raised mean joint
+              error (MPJPE) on the 3DPW test set from 61.2 mm to 68.2 and
+              72.7 mm. At batch 1 there is no speedup: the fixed cost of each
+              call does not shrink with the image.
+            </li>
+            <li>
+              <b>Why the planned method failed</b>
+              Training only the pose head, as proposed, made pose-shape error
+              worse at most sizes. A diagnostic explained why: feeding the
+              full-resolution encoder's features into the small-input decoder
+              closed most of the gap, so the lost accuracy lives in the encoder
+              features, not the head.
+            </li>
+            <li>
+              <b>What worked</b>
+              A rank-16 LoRA on all 32 encoder blocks (0.56% of the weights),
+              trained for about 9 minutes to copy the full-resolution model's 3D
+              keypoints. Across three seeds it recovers 62% to 67% of the joint
+              error that shrinking the input added, and 30% to 43% of the
+              pose-shape error (PA-MPJPE). Merged into the encoder afterward, it
+              adds no layers at inference.
+            </li>
+          </ul>
+
+          <figure class="wide-figure">
+            <a href="assets/img/pose-lora-method.png">
+            <img
+              src="assets/img/pose-lora-method.png"
+              alt="Diagram: a 3DPW person crop goes to the frozen teacher at 512 by 512 pixels and to the student at 256 or 224. A pose loss compares their 3D keypoints, and its gradient updates only the LoRA weights in the student's encoder; the decoder and head stay frozen."
+              loading="lazy"
+              width="1600"
+              height="632"
+            />
+            </a>
+            <figcaption>
+              The final method. The student sees the same crop at a smaller
+              size, and only the LoRA weights in its encoder train. No 3DPW
+              labels are used in training: the targets are the full-resolution
+              model's own keypoints.
+            </figcaption>
+          </figure>
+
+          <dl class="spec">
+            <div>
+              <dt>Code</dt>
+              <dd>
+                <a
+                  href="https://github.com/ParkerCai/fast-body-lora"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Code, results, weights and demo videos on GitHub</a
+                >
+              </dd>
+            </div>
+            <div>
+              <dt>Course</dt>
+              <dd>
+                CS5100 Foundations of Artificial Intelligence, Northeastern
+                University, Fall 2026
+              </dd>
+            </div>
+            <div>
+              <dt>Team</dt>
+              <dd>
+                Parker Cai ran the training and experiments on an RTX 5090. Chen
+                Yu reproduced the validation results on an RTX 4060 laptop GPU. I
+                built the results tables from the data and wrote the analysis.
+              </dd>
+            </div>
+            <div>
+              <dt>Setup</dt>
+              <dd>
+                PyTorch, Fast SAM 3D Body (DINOv3 ViT-H+ encoder), 3DPW with
+                separate train, validation and test sequences, 2,000 test frames
+              </dd>
+            </div>
+          </dl>
+          </article>
+
+          <article>
           <h3 class="project">Huffman coding, analyzed end to end</h3>
           <p class="lead">
             A CS5008 research paper on Huffman coding: the optimality proof, a
@@ -877,6 +971,7 @@ tool result
               </dd>
             </div>
           </dl>
+          </article>
         </section>
 
         <!-- ── Skills ──────────────────────────────────────────── -->
@@ -953,7 +1048,7 @@ tool result
                   <dt>2025–2028</dt>
                   <dd>
                     <strong>Northeastern University</strong>, Silicon Valley: MS
-                    Computer Science, Align program, GPA 3.75. Graduating April 2028. Coursework in data structures and algorithms, object-oriented design and discrete structures; in progress, database management systems and foundations of artificial intelligence.
+                    Computer Science, Align program, GPA 3.75. Graduating April 2028. Coursework in data structures and algorithms, object-oriented design and discrete structures; in progress, database management systems and foundations of artificial intelligence, with a <a href="#pose-lora">team research project on 3D human pose estimation</a>.
                   </dd>
                 </div>
                 <div>
