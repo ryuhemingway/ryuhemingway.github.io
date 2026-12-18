@@ -76,16 +76,14 @@ Live at `https://ryuhemingway.github.io` within a minute or two. After that, upd
 
 Every number on the page traces to something checkable. Most come from `METRICS.md` in the Ghost
 repo, which `script/metrics.sh` generates from the working tree; the rest are re-derived by the
-commands below. Exact counts are used where a generated source exists (`2,334` tests, `80` tools),
-rounded down where the number drifts release to release (`124,000+` lines).
+commands below. Exact counts are used where a generated source exists (`80` tools). Ghost's line
+and test counts were removed from the page on 18 December 2026 at Ryu's request; do not restore them.
 Last re-derived **29 September 2026** against Ghost 4.0.0. 4.0.0 shipped from an uncommitted
 working tree, so there is no commit hash to cite; re-derive against the next release commit.
 
 | Claim                                                                                     | How to re-check                                                                                                                                                                                             |
 | ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 124,000+ lines / 279 files                                                                | `find Sources -name '*.swift' \| wc -l`, then `find Sources -name '*.swift' -exec cat {} + \| wc -l` (124,133)                                                                                              |
 | 80 tools                                                                                  | `manifest("ghost_*"` entries in `Sources/Ghost/Services/GhostCapabilityHarness.swift`. Count the manifest, not `ghost_*` string literals, which include aliases and references and come to 88               |
-| 2,334 tests across 146 files                                                              | `@Test` count in `Tests/`; also the "Unit tests" row of Ghost's generated `METRICS.md`                                                                                                                      |
 | 8 providers + BYO CLI                                                                     | cases in `Sources/Ghost/Models/GhostProvider.swift`                                                                                                                                                         |
 | Version 4.0.0, September 2026                                                             | `VERSION` in the Ghost repo; `gh release list --repo ryuhemingway/Ghost-App`                                                                                                                                |
 | 14 intent kinds, 4 risk tiers, CI-regenerated metrics                                     | the "Intent kinds" and "Tool risk tiers" rows of Ghost's `METRICS.md`, produced by `script/metrics.sh`. Line coverage currently reports `n/a` and is no longer claimed on the page                          |

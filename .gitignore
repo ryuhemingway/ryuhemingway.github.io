@@ -1,2 +1,6 @@
 .DS_Store
 .playwright-mcp/
+# local design context (Impeccable); GitHub Pages would serve these if committed
+PRODUCT.md
+DESIGN.md
+.impeccable/
