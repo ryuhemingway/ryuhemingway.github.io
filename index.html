@@ -784,8 +784,7 @@ tool result
           <article id="pose-lora">
           <h3 class="project">Cross-resolution distillation for 3D human pose</h3>
           <p class="lead">
-            A CS5100 team project with Parker Cai and Chen Yu. Shrinking the
-            input image makes Fast SAM 3D Body, a 1.29-billion-weight 3D human
+            A three-person CS5100 team project. Shrinking the input image makes Fast SAM 3D Body, a 1.29-billion-weight 3D human
             pose model, up to 3.9 times faster on batched video, but less
             accurate. We asked how much of that lost accuracy cheap training can
             win back without adding anything to the model at inference.
@@ -833,7 +832,7 @@ tool result
               The final method. The student sees the same crop at a smaller
               size, and only the LoRA weights in its encoder train. No 3DPW
               labels are used in training: the targets are the full-resolution
-              model's own keypoints. Diagram by Parker Cai.
+              model's own keypoints. Diagram from the team report.
             </figcaption>
           </figure>
 
@@ -859,11 +858,10 @@ tool result
             <div>
               <dt>Team</dt>
               <dd>
-                Parker Cai ran the experiments and models on an RTX 5090,
-                synthesized the data and made the figures. Chen Yu reproduced the
-                validation results on an RTX 4060 laptop GPU, researched prior
-                work and outlined the methodology. I built the results tables
-                from the data and wrote the analysis.
+                Three people. I built the results tables from the data and wrote
+                the analysis. My teammates ran the experiments on an RTX 5090,
+                made the figures, reproduced the validation results on an RTX
+                4060 laptop GPU and outlined the methodology.
               </dd>
             </div>
             <div>
