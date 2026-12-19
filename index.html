@@ -6,7 +6,7 @@
     <title>Ryu Hemingway, Software &amp; AI Engineering</title>
     <meta
       name="description"
-      content="Ryu Hemingway is an MS Computer Science student at Northeastern University in San Jose, specializing in agentic AI workflows, retrieval-augmented generation (RAG) pipelines, LLM tool calling, and frontier and local model integration. Part-time AI engineer on an LLM order-intake and RAG pipeline, and sole engineer behind Ghost, a shipped macOS AI assistant. Graduating April 2028. Seeking a Spring or Summer 2027 software or AI engineering internship."
+      content="Ryu Hemingway is an MS Computer Science student at Northeastern University in San Jose, specializing in agentic AI workflows, retrieval-augmented generation (RAG) pipelines, LLM tool calling, and frontier and local model integration. Part-time AI engineer who shipped a RAG customer chatbot and is building an employee intranet portal, and sole engineer behind Ghost, a shipped macOS AI assistant. Graduating April 2028. Seeking a Spring or Summer 2027 software or AI engineering internship."
     />
     <meta name="author" content="Ryu Hemingway" />
     <link rel="canonical" href="https://ryuhemingway.github.io/" />
@@ -147,7 +147,7 @@
               </div>
               <div>
                 <dt>Now</dt>
-                <dd><a href="#leadway">Part-time AI &amp; software engineer</a>, LLM order intake</dd>
+                <dd><a href="#leadway">RAG chatbot and intranet portal</a>, part-time</dd>
               </div>
               <div>
                 <dt>Graduating</dt>
@@ -224,10 +224,10 @@
             frontier and local models, and the evaluation and permission checks
             that make an agent safe to run. I designed, built and sell
             <a href="#ghost">Ghost</a>, a signed and notarized macOS AI
-            assistant, as its sole engineer, and I am the part-time AI and
-            software engineer on an
-            <a href="#leadway">LLM order-intake and retrieval pipeline</a> at a
-            B2B wholesale distributor.
+            assistant, as its sole engineer. Part-time at a B2B wholesale
+            distributor, I shipped the
+            <a href="#leadway">RAG chatbot on its online store</a> and am
+            building its employee intranet portal.
           </p>
         </section>
 
@@ -248,44 +248,44 @@
               Part-time · Hayward, CA · September 2026 to present
             </p>
             <p class="lead">
-              AI integration at a B2B wholesale distributor. I scoped the
-              system and won approval for it: orders that arrive as unstructured
-              email and text become validated, schema-checked line items, in
-              place of manual re-entry.
+              AI and internal software at a B2B wholesale distributor. I
+              shipped the customer-facing RAG chatbot on its online store and
+              am building its employee intranet portal.
             </p>
 
             <ul class="band band-rows">
               <li>
-                <b>Entity resolution over near-identical SKUs</b>
-                Entity resolution is the hard part. Free-text line items have to
-                map to a catalog of near-identical SKUs, and case, pack and each
-                quantities have to reconcile. Schema-validated structured output
-                does the mapping.
+                <b>RAG chatbot for the online store</b>
+                Answers shoppers' questions about products, recipes, shipping
+                and pickup from the store's own pages and customer-service
+                answers, and cites the page each answer comes from. Prices are
+                read live from the product page, never from the index.
               </li>
               <li>
-                <b>Human review queue</b>
-                Any line the parser is not confident about goes to a human
-                review queue with a drafted clarifying question, so the system
-                never guesses.
+                <b>Hands off instead of guessing</b>
+                Wholesale pricing, order problems and anything the sources do
+                not cover go to customer service with the right contact, and
+                every change is checked against a written evaluation set
+                before it ships.
               </li>
               <li>
-                <b>Evaluation written before the build</b>
-                Extraction accuracy and review-queue rate are measured against a
-                held-out set of historical orders, and the pilot has an accuracy
-                threshold it must clear before rollout.
+                <b>Employee intranet portal</b>
+                One place for company announcements, internal request forms
+                that route to the right approver and, later, an assistant that
+                answers employee questions from company policy documents.
               </li>
             </ul>
 
             <dl class="spec">
               <div>
                 <dt>Stack</dt>
-                <dd>Python, Anthropic Claude API, structured output</dd>
+                <dd>Python, Anthropic Claude API, retrieval-augmented generation</dd>
               </div>
               <div>
                 <dt>Status</dt>
                 <dd>
-                  In build since September 2026. Extraction first, then the
-                  retrieval layer.
+                  Chatbot live since November 2026. Intranet portal in build
+                  since December 2026.
                 </dd>
               </div>
             </dl>
