@@ -6,21 +6,18 @@ Static and hand-written. No framework, no build step, no JavaScript, no tracking
 
 ```
 index.html      the whole page
-styles.css      the whole design: tokens, the night-sky layer, panels, print, ~1,000 lines
+styles.css      the whole design: tokens, the rail, plates and tags, print, ~1,000 lines
 favicon.svg
 assets/
   Ryu-Hemingway-Resume.pdf
   img/          Ghost screenshots, cropped to the app window (jpg + webp),
                 two figures from the Huffman coding research paper (png),
-                the method diagram from the CS5100 pose-distillation report (png),
-                and four generated star tiles, stars-*.svg (~28 KB together)
-  fonts/        Instrument Serif (regular, italic), Geist and Geist Mono, latin
-                woff2 subsets (~106 KB together), self-hosted, OFL licensed
+                the method diagram from the CS5100 pose-distillation report (png)
+  fonts/        Zen Kaku Gothic New 400, 500 and 700, latin woff2 subsets
+                (~29 KB together), self-hosted, OFL licensed
   media/        the 30-second Ghost video (with sound) and two silent demos:
                 Milky Way (tool action) and golden retriever (local small model),
                 each behind a poster frame
-tools/
-  starfield.py  regenerates the star tiles; seeded, so the sky is reproducible
 ```
 
 Screenshots ship as `<picture>` with a WebP source and a JPEG fallback. The demo videos are
@@ -30,8 +27,9 @@ Screenshots ship as `<picture>` with a WebP source and a JPEG fallback. The demo
 
 Ordered for a recruiter's first skim, with the engineering detail further down:
 
-1. Availability, name, degree and specialty, four proof numbers and the actions, all above the
-   fold at 1440×900. A sticky top bar carries the section links and the résumé
+1. Name, role, degree and specialty, availability and graduation, and all five actions on the
+   left of the rail; Ghost on a white plate with its kraft spec tag on the right. All of it fits
+   the first viewport at 1440×900 and 1280×800. A sticky top bar carries the section links and the résumé
 2. Experience, job title first (Leadway, then Integrated Agentics)
 3. Projects: Ghost summary, demo, four highlights, then the full engineering deep dive in a
    `<details>` block, which saves about 3,000 px of scrolling
@@ -39,20 +37,20 @@ Ordered for a recruiter's first skim, with the engineering detail further down:
 
 ## Type and layout
 
-Display type is Instrument Serif, body type Geist, labels Geist Mono: the same families as the
-Ghost site, so the portfolio and the product read as one hand. They are self-hosted from
-`assets/fonts/` with `font-display: swap`, so the page still makes no third-party request.
-One centred column (1160 px max) replaced the old left rail. Jobs, the Ghost project and the
-deep dive sit on glass panels; the Ghost card carries a hairline gradient border.
+The look is a plain-goods catalogue (redesigned 18 December 2026, replacing the dark night-sky
+theme): a recycled-card ground (`#f6f5f1`), work shown on white plates with a hairline rule,
+specs on kraft hang tags (`#c9b08a`), near-black ink with two quieter steps, and one wine red
+(`#8a1c2b`) for links and focus. It is flat by rule: no shadows, glows, gradients or blur.
 
-## The sky
+One face, Zen Kaku Gothic New, sets everything; it is self-hosted from `assets/fonts/` with
+`font-display: swap`, so the page makes no third-party request. Its latin subset has no Θ or ≤,
+which fall back to `system-ui`; it also has no tabular figures, so spec values are right-aligned.
+The request-path diagrams use the system monospace.
 
-`.sky` is one fixed, `aria-hidden` layer behind the page: two static star tiles, a faint
-Milky Way band, and two sparse twinkle layers that animate whole-layer opacity only (no repaint).
-The tiles are 1500, 1700, 1800 and 2100 px, so the pattern does not visibly repeat on wide screens.
-Under `prefers-reduced-motion` the twinkle stops; in print the sky is hidden and the palette flips
-to black on white. To change density or brightness, edit `LAYERS` in `tools/starfield.py` and run
-`python3 tools/starfield.py`.
+Everything hangs from one off-centre rail at 30% of the column (`--rail` in `styles.css`): section
+titles sit left of it and stick while their section scrolls; content sits right of it. Below
+980 px the rail folds into one column and the Ghost tag drops below its plate. The one motion is
+the hero tag settling on its string once on load, off under `prefers-reduced-motion`.
 
 ## Run it locally
 
@@ -84,6 +82,7 @@ working tree, so there is no commit hash to cite; re-derive against the next rel
 | Claim                                                                                     | How to re-check                                                                                                                                                                                             |
 | ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 80 tools                                                                                  | `manifest("ghost_*"` entries in `Sources/Ghost/Services/GhostCapabilityHarness.swift`. Count the manifest, not `ghost_*` string literals, which include aliases and references and come to 88               |
+| 20+ paying customers; every release since 2.0 traces to a user-reported issue | Ryu's own licensing and support records (Stripe, release notes in `ryuhemingway/Ghost-App`). Not re-derivable from a public source: confirm with Ryu before changing either figure |
 | 8 providers + BYO CLI                                                                     | cases in `Sources/Ghost/Models/GhostProvider.swift`                                                                                                                                                         |
 | Version 4.0.0, September 2026                                                             | `VERSION` in the Ghost repo; `gh release list --repo ryuhemingway/Ghost-App`                                                                                                                                |
 | 14 intent kinds, 4 risk tiers, CI-regenerated metrics                                     | the "Intent kinds" and "Tool risk tiers" rows of Ghost's `METRICS.md`, produced by `script/metrics.sh`. Line coverage currently reports `n/a` and is no longer claimed on the page                          |

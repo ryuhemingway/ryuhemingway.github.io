@@ -10,8 +10,8 @@
     />
     <meta name="author" content="Ryu Hemingway" />
     <link rel="canonical" href="https://ryuhemingway.github.io/" />
-    <meta name="theme-color" content="#070a13" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#f6f5f1" />
+    <meta name="color-scheme" content="light" />
 
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://ryuhemingway.github.io/" />
@@ -52,14 +52,7 @@
       rel="preload"
       as="font"
       type="font/woff2"
-      href="assets/fonts/InstrumentSerif-normal-400.woff2"
-      crossorigin
-    />
-    <link
-      rel="preload"
-      as="font"
-      type="font/woff2"
-      href="assets/fonts/Geist-normal-300-700.woff2"
+      href="assets/fonts/ZenKakuGothicNew-latin-400.woff2"
       crossorigin
     />
     <link rel="stylesheet" href="styles.css" />
@@ -110,9 +103,6 @@
   <body>
     <a class="skip" href="#main">Skip to content</a>
 
-    <!-- the night sky: one fixed, decorative layer behind the page -->
-    <div class="sky" aria-hidden="true"></div>
-
     <header class="topbar">
       <div class="topbar-inner">
         <a class="brand" href="#main">
@@ -141,19 +131,93 @@
       <main id="main">
         <!-- ── Introduction: who, what, proof, one click to the résumé ── -->
         <section id="statement" class="hero" aria-label="Introduction">
-          <p class="status">
-            <span class="dot" aria-hidden="true"></span>Open to Spring or Summer 2027 software and AI engineering internships
-          </p>
-          <p class="kicker">
-            Software &amp; AI engineering · San Jose, CA · Graduating April 2028
-          </p>
-          <h1>Ryu Hemingway</h1>
-          <p class="tagline">
-            MS Computer Science at Northeastern University, specializing in
-            <em>agentic AI workflows</em>, retrieval-augmented generation (RAG)
-            pipelines, LLM tool calling, and frontier and local model
-            integration.
-          </p>
+          <div class="hero-who">
+            <h1>Ryu Hemingway</h1>
+            <p class="role">Software &amp; AI engineering · San Jose, CA</p>
+            <p class="tagline">
+              MS Computer Science at Northeastern University, specializing in
+              <em>agentic AI workflows</em>, retrieval-augmented generation (RAG)
+              pipelines, LLM tool calling, and frontier and local model
+              integration.
+            </p>
+            <dl class="facts">
+              <div>
+                <dt>Open to</dt>
+                <dd>Spring or Summer 2027 software and AI engineering internships</dd>
+              </div>
+              <div>
+                <dt>Now</dt>
+                <dd><a href="#leadway">Part-time AI &amp; software engineer</a>, LLM order intake</dd>
+              </div>
+              <div>
+                <dt>Graduating</dt>
+                <dd>April 2028</dd>
+              </div>
+            </dl>
+            <p class="actions">
+              <a
+                class="btn btn-primary"
+                href="assets/Ryu-Hemingway-Resume.pdf"
+                target="_blank"
+                rel="noopener"
+                >Résumé (PDF)</a
+              >
+              <a
+                class="btn"
+                href="https://integratedagentics.com/ghost"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Download Ghost</a
+              >
+            </p>
+            <p class="links">
+              <a
+                href="https://github.com/ryuhemingway"
+                target="_blank"
+                rel="noopener noreferrer"
+                >GitHub</a
+              >
+              <a
+                href="https://linkedin.com/in/ryuhemingway"
+                target="_blank"
+                rel="noopener noreferrer"
+                >LinkedIn</a
+              >
+              <a href="mailto:hemingwayrb@gmail.com">Email me</a>
+            </p>
+          </div>
+
+          <figure class="hero-goods">
+            <div class="plate">
+              <img
+                src="assets/img/ghost-hero.jpg"
+                alt="The Ghost assistant window on macOS, answering a question about the Mohs hardness scale with a numbered list."
+                width="1200"
+                height="1153"
+              />
+            </div>
+            <div class="tag">
+              <p class="tag-name">Ghost</p>
+              <p class="tag-line">macOS AI assistant, designed, built and sold as the sole engineer</p>
+              <dl>
+                <div><dt>Tools</dt><dd>80, permission-gated</dd></div>
+                <div><dt>Risk tiers</dt><dd>4</dd></div>
+                <div><dt>Model providers</dt><dd>8</dd></div>
+                <div><dt>Customers</dt><dd>20+ paying</dd></div>
+              </dl>
+            </div>
+            <figcaption>
+              Tool, risk-tier and provider counts are counted from the Ghost
+              source tree.
+              <a
+                href="https://github.com/ryuhemingway/ryuhemingway.github.io#keeping-it-honest"
+                target="_blank"
+                rel="noopener noreferrer"
+                >How each number is checked</a
+              >
+            </figcaption>
+          </figure>
+
           <p class="statement">
             I build the engineering layer around language models: agentic tool
             calling, retrieval-augmented generation (RAG), routing between
@@ -165,59 +229,14 @@
             <a href="#leadway">LLM order-intake and retrieval pipeline</a> at a
             B2B wholesale distributor.
           </p>
-
-          <ul class="proof" aria-label="Ghost, by the numbers">
-            <li>
-              <b>20+</b
-              ><span
-                >paying customers of Ghost; every release since 2.0 traces to a user-reported issue</span
-              >
-            </li>
-            <li>
-              <b>80</b
-              ><span>permission-gated tools across four risk tiers</span>
-            </li>
-          </ul>
-
-          <p class="actions">
-            <a
-              class="btn btn-primary"
-              href="assets/Ryu-Hemingway-Resume.pdf"
-              target="_blank"
-              rel="noopener"
-              >Résumé (PDF)</a
-            >
-            <a
-              class="btn"
-              href="https://integratedagentics.com/ghost"
-              target="_blank"
-              rel="noopener noreferrer"
-              >Download Ghost</a
-            >
-            <a
-              class="btn"
-              href="https://github.com/ryuhemingway"
-              target="_blank"
-              rel="noopener noreferrer"
-              >GitHub</a
-            >
-            <a
-              class="btn"
-              href="https://linkedin.com/in/ryuhemingway"
-              target="_blank"
-              rel="noopener noreferrer"
-              >LinkedIn</a
-            >
-            <a class="btn" href="mailto:hemingwayrb@gmail.com">Email me</a>
-          </p>
         </section>
 
         <!-- ── Experience ──────────────────────────────────────── -->
         <section id="experience">
           <header class="section-head">
-            <span class="eyebrow">01</span>
             <h2>Experience</h2>
           </header>
+          <div class="section-body">
 
           <article class="job" id="leadway">
             <h3 class="job-title">
@@ -235,7 +254,7 @@
               place of manual re-entry.
             </p>
 
-            <ul class="band band-2">
+            <ul class="band band-rows">
               <li>
                 <b>Entity resolution over near-identical SKUs</b>
                 Entity resolution is the hard part. Free-text line items have to
@@ -287,14 +306,15 @@
               pipeline. 20+ paying customers; every release since 2.0 traces to a user-reported issue.
             </p>
           </article>
+          </div>
         </section>
 
         <!-- ── Projects ────────────────────────────────────────── -->
         <section id="projects">
           <header class="section-head">
-            <span class="eyebrow">02</span>
             <h2>Projects</h2>
           </header>
+          <div class="section-body">
 
           <article id="ghost">
             <h3 class="project">Ghost, native macOS AI assistant</h3>
@@ -731,7 +751,7 @@ tool result
                 </div>
 
                 <h4>Distribution</h4>
-                <ul class="band">
+                <ul class="band band-rows">
                   <li>
                     Signed and notarized release builds with hardened runtime,
                     distributed through Sparkle with an EdDSA-signed appcast.
@@ -767,14 +787,15 @@ tool result
               </dd>
             </div>
           </dl>
+          </div>
         </section>
 
         <!-- ── Research ──────────────────────────────────────── -->
         <section id="research">
           <header class="section-head">
-            <span class="eyebrow">03</span>
             <h2>Research</h2>
           </header>
+          <div class="section-body">
           <article id="pose-lora">
           <h3 class="project">Cross-resolution distillation for 3D human pose</h3>
           <p class="lead">
@@ -784,7 +805,7 @@ tool result
             win back without adding anything to the model at inference.
           </p>
 
-          <ul class="band">
+          <ul class="band band-rows">
             <li>
               <b>The trade</b>
               Dropping the input from 512 to 256 or 224 pixels raised batch-32
@@ -966,14 +987,15 @@ tool result
             </div>
           </dl>
           </article>
+          </div>
         </section>
 
         <!-- ── Skills ──────────────────────────────────────────── -->
         <section id="skills">
           <header class="section-head">
-            <span class="eyebrow">04</span>
             <h2>Skills</h2>
           </header>
+          <div class="section-body">
           <dl class="spec">
             <div>
               <dt>Languages</dt>
@@ -1026,14 +1048,15 @@ tool result
               </dd>
             </div>
           </dl>
+          </div>
         </section>
 
         <!-- ── Education and background ────────────────────────── -->
         <section id="background">
           <header class="section-head">
-            <span class="eyebrow">05</span>
             <h2>Education &amp; background</h2>
           </header>
+          <div class="section-body">
 
           <div class="split split-background">
             <div class="split-text">
@@ -1100,14 +1123,15 @@ tool result
               </p>
             </div>
           </div>
+          </div>
         </section>
 
         <!-- ── Contact ─────────────────────────────────────────── -->
         <section id="contact">
           <header class="section-head">
-            <span class="eyebrow">06</span>
             <h2>Contact</h2>
           </header>
+          <div class="section-body">
           <p>
             Available for a Spring or Summer 2027 internship, and glad to talk before then
             about harnesses, retrieval (RAG), evaluation, or getting local
@@ -1132,6 +1156,7 @@ tool result
               >Résumé (PDF)</a
             >
           </p>
+          </div>
         </section>
       </main>
     </div>
