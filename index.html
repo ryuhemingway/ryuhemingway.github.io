@@ -10,8 +10,8 @@
     />
     <meta name="author" content="Ryu Hemingway" />
     <link rel="canonical" href="https://ryuhemingway.github.io/" />
-    <meta name="theme-color" content="#f6f5f1" />
-    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="color-scheme" content="dark" />
 
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://ryuhemingway.github.io/" />
@@ -22,7 +22,7 @@
     />
     <meta
       property="og:description"
-      content="Tool harnesses, local retrieval and model routing. Shipped Ghost, a notarized macOS AI assistant with 80 permission-gated tools, as the sole engineer."
+      content="Tool harnesses, local retrieval and model routing. Shipped Ghost, a notarized macOS AI assistant with 80+ tools, as the sole engineer."
     />
     <meta
       property="og:image"
@@ -54,6 +54,14 @@
       type="font/woff2"
       href="assets/fonts/ZenKakuGothicNew-latin-400.woff2"
       crossorigin
+    />
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      imagesrcset="assets/img/black-hole-1200.webp 1200w, assets/img/black-hole-2400.webp 2400w"
+      imagesizes="(max-width: 1000px) 150vw, 80vw"
+      fetchpriority="high"
     />
     <link rel="stylesheet" href="styles.css" />
 
@@ -99,16 +107,12 @@
       }
     </script>
   </head>
-
   <body>
     <a class="skip" href="#main">Skip to content</a>
 
     <header class="topbar">
       <div class="topbar-inner">
-        <a class="brand" href="#main">
-          <span class="brand-mark" aria-hidden="true">RH</span>
-          <span class="brand-name">Ryu Hemingway</span>
-        </a>
+        <a class="brand" href="#main" aria-label="Ryu Hemingway, back to top">RH</a>
         <nav class="nav" aria-label="Sections">
           <a href="#experience">Experience</a>
           <a href="#projects">Projects</a>
@@ -117,226 +121,189 @@
           <a href="#background">Education</a>
           <a href="#contact">Contact</a>
         </nav>
-        <a
-          class="btn btn-primary btn-sm"
-          href="assets/Ryu-Hemingway-Resume.pdf"
-          target="_blank"
-          rel="noopener"
-          >Résumé</a
-        >
+        <a class="topbar-resume" href="assets/Ryu-Hemingway-Resume.pdf" target="_blank" rel="noopener">Résumé</a>
       </div>
     </header>
 
-    <div class="layout">
-      <main id="main">
-        <!-- ── Introduction: who, what, proof, one click to the résumé ── -->
-        <section id="statement" class="hero" aria-label="Introduction">
-          <div class="hero-who">
-            <h1>Ryu Hemingway</h1>
-            <p class="role">Software &amp; AI engineering · San Jose, CA</p>
-            <p class="tagline">
-              MS Computer Science at Northeastern University, specializing in
-              <em>agentic AI workflows</em>, retrieval-augmented generation (RAG)
-              pipelines, LLM tool calling, and frontier and local model
-              integration.
-            </p>
-            <dl class="facts">
+    <main id="main">
+      <!-- ── Introduction: who, when, proof, résumé, in one screen ── -->
+      <section id="statement" class="hero" aria-label="Introduction">
+        <picture class="hole">
+          <source
+            type="image/webp"
+            srcset="assets/img/black-hole-1200.webp 1200w, assets/img/black-hole-2400.webp 2400w"
+            sizes="(max-width: 1000px) 150vw, 80vw"
+          />
+          <img src="assets/img/black-hole-1200.jpg" alt="" width="2400" height="1500" fetchpriority="high" />
+        </picture>
+        <div class="hero-copy">
+          <h1>Ryu Hemingway</h1>
+          <p class="role">Software &amp; AI engineering in San Jose, CA</p>
+          <p class="tagline">
+            MS Computer Science at Northeastern University, specializing in agentic
+            AI workflows, retrieval-augmented generation (RAG) pipelines, LLM tool
+            calling, and frontier and local model integration.
+          </p>
+          <p class="when">
+            Open to Summer 2027 software and AI engineering internships.
+            Graduating April 2028.
+          </p>
+          <p class="actions">
+            <a class="btn btn-primary" href="assets/Ryu-Hemingway-Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
+            <a class="btn" href="mailto:hemingwayrb@gmail.com">Email me</a>
+            <span class="pair"><a class="plain" href="https://github.com/ryuhemingway" target="_blank" rel="noopener noreferrer">GitHub</a> <a class="plain" href="https://linkedin.com/in/ryuhemingway" target="_blank" rel="noopener noreferrer">LinkedIn</a></span>
+          </p>
+          <p class="proof">
+            Sole engineer of <a href="#ghost">Ghost</a>, a macOS AI assistant with
+            20+ paying customers. Part-time, I shipped the
+            <a href="#leadway">RAG chatbot</a> on a wholesale distributor's online
+            store.
+          </p>
+        </div>
+      </section>
+
+      <!-- ── Experience ──────────────────────────────────────── -->
+      <section id="experience">
+        <h2>Experience</h2>
+        <div class="section-body">
+          <article id="leadway">
+            <div class="entry">
+              <h3>AI &amp; Software Engineer</h3>
+              <p class="dates">September 2026 to present</p>
+              <p class="org">Leadway International <span>Part-time, Hayward, CA</span></p>
+            </div>
+            <p class="lead">AI and internal software at a B2B wholesale distributor.</p>
+            <dl class="rows">
               <div>
-                <dt>Open to</dt>
-                <dd>Summer 2027 software and AI engineering internships</dd>
+                <dt>RAG chatbot for the online store<span>Live since November 2026</span></dt>
+                <dd>
+                  Answers shoppers' questions from the store's own pages and cites
+                  the page each answer comes from. Prices are read live, never from
+                  the index. Anything the sources do not cover goes to customer
+                  service, and every change is checked against a written evaluation
+                  set before it ships.
+                </dd>
               </div>
               <div>
-                <dt>Now</dt>
-                <dd><a href="#leadway">RAG chatbot and intranet portal</a>, part-time</dd>
+                <dt>Employee intranet portal<span>In build since December 2026</span></dt>
+                <dd>
+                  One place for announcements and request forms that route to the
+                  right approver. An assistant that answers from company policy
+                  documents is planned.
+                </dd>
               </div>
               <div>
-                <dt>Graduating</dt>
-                <dd>April 2028</dd>
+                <dt>AI financial dashboard<span>In design since November 2026</span></dt>
+                <dd>
+                  Read-only financial and pricing data for the company's finance
+                  leads. Every AI answer shows the numbers it computed and where they
+                  came from.
+                </dd>
               </div>
             </dl>
-            <p class="actions">
-              <a
-                class="btn btn-primary"
-                href="assets/Ryu-Hemingway-Resume.pdf"
-                target="_blank"
-                rel="noopener"
-                >Résumé (PDF)</a
-              >
-              <a
-                class="btn"
-                href="https://integratedagentics.com/ghost"
-                target="_blank"
-                rel="noopener noreferrer"
-                >Download Ghost</a
-              >
-            </p>
-            <p class="links">
-              <a
-                href="https://github.com/ryuhemingway"
-                target="_blank"
-                rel="noopener noreferrer"
-                >GitHub</a
-              >
-              <a
-                href="https://linkedin.com/in/ryuhemingway"
-                target="_blank"
-                rel="noopener noreferrer"
-                >LinkedIn</a
-              >
-              <a href="mailto:hemingwayrb@gmail.com">Email me</a>
-            </p>
-          </div>
+            <p class="stack">Python, Anthropic Claude API, retrieval-augmented generation</p>
+          </article>
 
-          <figure class="hero-goods">
-            <div class="plate">
+          <article>
+            <div class="entry">
+              <h3>Founder &amp; Sole Engineer</h3>
+              <p class="dates">January 2026 to present</p>
+              <p class="org">Integrated Agentics <span>San Jose, CA</span></p>
+            </div>
+            <p class="lead">
+              Designed, built and sell <a href="#ghost">Ghost</a> end to end: tool
+              harness and model routing, local retrieval, the SwiftUI interface, AWS
+              licensing behind Stripe, and the signed release pipeline. 20+ paying
+              customers; every release since 2.0 traces to a user-reported issue.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ── Projects ────────────────────────────────────────── -->
+      <section id="projects">
+        <h2>Projects</h2>
+        <div class="section-body">
+          <article id="ghost">
+            <div class="ghost-intro">
+              <div>
+                <h3>Ghost, a native macOS AI assistant</h3>
+                <p class="lead">
+                  A menu-bar assistant that routes prompts to local or hosted models,
+                  searches your own documents, and runs real actions on the machine.
+                  Shipped, signed, notarized and sold with automatic updates.
+                </p>
+                <p>
+                  80+ tools in 4 risk tiers and 8 model providers, each
+                  <a href="https://github.com/ryuhemingway/ryuhemingway.github.io#keeping-it-honest" target="_blank" rel="noopener noreferrer">counted from the source tree</a>.
+                  I am its only engineer and designer. The source is closed; I am happy
+                  to walk through it in an interview.
+                </p>
+                <p class="actions">
+                  <a class="btn" href="https://integratedagentics.com/ghost" target="_blank" rel="noopener noreferrer">Download Ghost</a>
+                  <a class="plain" href="https://github.com/ryuhemingway/Ghost-App" target="_blank" rel="noopener noreferrer">Release notes</a>
+                </p>
+                <p class="stack">
+                  Swift, SwiftUI, AppKit, SQLite with FTS5, AWS Lambda, DynamoDB,
+                  Stripe, Sparkle
+                </p>
+              </div>
               <img
+                class="window"
                 src="assets/img/ghost-hero.jpg"
                 alt="The Ghost assistant window on macOS, answering a question about the Mohs hardness scale with a numbered list."
+                loading="lazy"
                 width="1200"
                 height="1153"
               />
             </div>
-            <div class="tag">
-              <p class="tag-name">Ghost</p>
-              <p class="tag-line">macOS AI assistant, designed, built and sold as the sole engineer</p>
-              <dl>
-                <div><dt>Tools</dt><dd>80, permission-gated</dd></div>
-                <div><dt>Risk tiers</dt><dd>4</dd></div>
-                <div><dt>Model providers</dt><dd>8</dd></div>
-                <div><dt>Customers</dt><dd>20+ paying</dd></div>
-              </dl>
-            </div>
-            <figcaption>
-              Tool, risk-tier and provider counts are counted from the Ghost
-              source tree.
-              <a
-                href="https://github.com/ryuhemingway/ryuhemingway.github.io#keeping-it-honest"
-                target="_blank"
-                rel="noopener noreferrer"
-                >How each number is checked</a
-              >
-            </figcaption>
-          </figure>
 
-          <p class="statement">
-            I build the engineering layer around language models: agentic tool
-            calling, retrieval-augmented generation (RAG), routing between
-            frontier and local models, and the evaluation and permission checks
-            that make an agent safe to run. I designed, built and sell
-            <a href="#ghost">Ghost</a>, a signed and notarized macOS AI
-            assistant, as its sole engineer. Part-time at a B2B wholesale
-            distributor, I shipped the
-            <a href="#leadway">RAG chatbot on its online store</a> and am
-            building its employee intranet portal and an AI financial
-            dashboard.
-          </p>
-        </section>
+            <figure class="demo">
+              <video controls playsinline preload="none" poster="assets/media/ghost-ad-30s-poster.jpg" width="1000" height="563">
+                <source src="assets/media/ghost-ad-30s.mp4" type="video/mp4" />
+                Your browser cannot play this video.
+                <a href="assets/media/ghost-ad-30s.mp4">Download the video (MP4, 30 seconds).</a>
+              </video>
+              <figcaption>Ghost in 30 seconds, with sound.</figcaption>
+            </figure>
 
-        <!-- ── Experience ──────────────────────────────────────── -->
-        <section id="experience">
-          <header class="section-head">
-            <h2>Experience</h2>
-          </header>
-          <div class="section-body">
-
-          <article class="job" id="leadway">
-            <h3 class="job-title">
-              AI &amp; Software Engineer<span class="org"
-                >Leadway International</span
-              >
-            </h3>
-            <p class="job-meta">
-              Part-time · Hayward, CA · September 2026 to present
-            </p>
-            <p class="lead">
-              AI and internal software at a B2B wholesale distributor. I
-              shipped the customer-facing RAG chatbot on its online store and
-              am building its employee intranet portal and an AI financial
-              dashboard.
-            </p>
-
-            <ul class="band band-rows">
-              <li>
-                <b>RAG chatbot for the online store</b>
-                Answers shoppers' questions about products, recipes, shipping
-                and pickup from the store's own pages and customer-service
-                answers, and cites the page each answer comes from. Prices are
-                read live from the product page, never from the index.
-              </li>
-              <li>
-                <b>Hands off instead of guessing</b>
-                Wholesale pricing, order problems and anything the sources do
-                not cover go to customer service with the right contact, and
-                every change is checked against a written evaluation set
-                before it ships.
-              </li>
-              <li>
-                <b>Employee intranet portal</b>
-                One place for company announcements, internal request forms
-                that route to the right approver and, later, an assistant that
-                answers employee questions from company policy documents.
-              </li>
-              <li>
-                <b>AI financial dashboard</b>
-                A read-only dashboard of financial and pricing data for the
-                company's finance leads, with an AI analyst built in. Every AI
-                answer shows the numbers it computed and where they came from,
-                and it asks instead of guessing when a question is ambiguous.
-              </li>
-            </ul>
-
-            <dl class="spec">
+            <dl class="rows">
               <div>
-                <dt>Stack</dt>
-                <dd>Python, Anthropic Claude API, retrieval-augmented generation</dd>
+                <dt>Capability harness</dt>
+                <dd>
+                  An on-device classifier picks one of fourteen intents with no
+                  network call and sets the route. The model only sees tools the user
+                  has enabled, and destructive ones always ask first.
+                </dd>
               </div>
               <div>
-                <dt>Status</dt>
+                <dt>Coding agents, in the notch</dt>
                 <dd>
-                  Chatbot live since November 2026. Intranet portal in build
-                  since December 2026. Financial dashboard in design since
-                  November 2026.
+                  One tab watches every Claude Code, Codex and opencode session on the
+                  Mac. A lead agent can hand tasks to a subagent on another model, and
+                  each task records its reason, time, cost and changed files.
+                </dd>
+              </div>
+              <div>
+                <dt>Local retrieval with citations</dt>
+                <dd>
+                  Roughly thirty document and source-code formats, indexed on device
+                  for full-text and semantic search. Answers cite their source, and
+                  retrieved text is treated as data, never as instructions.
+                </dd>
+              </div>
+              <div>
+                <dt>Privacy boundary</dt>
+                <dd>
+                  Messages, Notes, Mail and Contacts never reach a cloud model. The
+                  rule is enforced where every provider's tool results converge.
                 </dd>
               </div>
             </dl>
-          </article>
 
-          <article class="job">
-            <h3 class="job-title">
-              Founder &amp; Sole Engineer<span class="org"
-                >Integrated Agentics</span
-              >
-            </h3>
-            <p class="job-meta">San Jose, CA · January 2026 to present</p>
-            <p>
-              Designed, built and sell <a href="#ghost">Ghost</a>, a signed and
-              notarized macOS AI assistant, end to end: the tool harness and
-              model routing, the local retrieval index, the SwiftUI interface,
-              the AWS licensing service behind Stripe, and the signed release
-              pipeline. 20+ paying customers; every release since 2.0 traces to a user-reported issue.
-            </p>
-          </article>
-          </div>
-        </section>
-
-        <!-- ── Projects ────────────────────────────────────────── -->
-        <section id="projects">
-          <header class="section-head">
-            <h2>Projects</h2>
-          </header>
-          <div class="section-body">
-
-          <article id="ghost">
-            <h3 class="project">Ghost, native macOS AI assistant</h3>
-            <p class="lead">
-              A menu-bar assistant that routes prompts to local or hosted
-              models, searches your own documents, and runs real actions on the
-              machine. Shipped, signed, notarized and sold with automatic
-              updates.
-            </p>
-
-            <div class="split split-intro">
-              <div class="split-text">
+            <details class="fold">
+              <summary>Engineering deep dive<span>Harness, small local models, retrieval, privacy, distribution, and two more demos</span></summary>
+              <div class="fold-body">
                 <p>
                   A model can claim it wrote the file, moved the event, or read
                   the document, and a thin wrapper will print that claim as
@@ -345,88 +312,6 @@
                   and what returns to the model is the actual result, including
                   the failure.
                 </p>
-                <p>
-                  I am the only engineer and designer on it. That covers the
-                  harness and routing layer, the retrieval index, the SwiftUI
-                  interface, the AWS licensing service behind Stripe, and the
-                  signed release pipeline.
-                </p>
-              </div>
-              <div class="split-aside">
-                <dl class="spec">
-                  <div>
-                    <dt>Try it</dt>
-                    <dd>
-                      <a
-                        href="https://integratedagentics.com/ghost"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        >integratedagentics.com/ghost</a
-                      >, product page and download
-                    </dd>
-                  </div>
-                  <div>
-                    <dt>Releases</dt>
-                    <dd>
-                      <a
-                        href="https://github.com/ryuhemingway/Ghost-App"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        >github.com/ryuhemingway/Ghost-App</a
-                      >, release notes and documentation. The application source
-                      is closed; I am happy to walk through it in an interview.
-                    </dd>
-                  </div>
-                  <div>
-                    <dt>Stack</dt>
-                    <dd>
-                      Swift, SwiftUI, AppKit, SQLite with FTS5, AWS Lambda,
-                      DynamoDB, Stripe, Sparkle
-                    </dd>
-                  </div>
-                  <div>
-                    <dt>Scale</dt>
-                    <dd>
-                      80 permission-gated tools · 8 model providers · 14
-                      intent kinds · 4 tool risk tiers, each counted from the
-                      source tree.
-                    </dd>
-                  </div>
-                  <div>
-                    <dt>Status</dt>
-                    <dd>
-                      Shipped and maintained, version 4.0.0, September 2026. 20+ paying customers; every release since 2.0 traces to a user-reported issue.
-                    </dd>
-                  </div>
-                </dl>
-              </div>
-            </div>
-
-            <figure class="demo">
-              <video
-                controls
-                playsinline
-                preload="none"
-                poster="assets/media/ghost-ad-30s-poster.jpg"
-                width="1000"
-                height="563"
-              >
-                <source
-                  src="assets/media/ghost-ad-30s.mp4"
-                  type="video/mp4"
-                />
-                Your browser cannot play this video.
-                <a href="assets/media/ghost-ad-30s.mp4"
-                  >Download the video (MP4, 30 seconds).</a
-                >
-              </video>
-              <figcaption>
-                Ghost in 30 seconds, with sound: documents, calendar events and
-                reminders, answers from local files, the Terminal, and coding
-                agents handing work to subagents.
-              </figcaption>
-            </figure>
-
             <figure class="demo">
               <video
                 controls
@@ -452,55 +337,6 @@
                 the browser opens the page it produced.
               </figcaption>
             </figure>
-
-            <h4>Engineering highlights</h4>
-            <ul class="band band-2">
-              <li class="band-wide">
-                <b>Coding agents, in the notch</b>
-                An Agents tab watches every Claude Code, Codex and opencode
-                session on the Mac and brings their permission requests and
-                questions to the notch. A lead agent can hand self-contained
-                tasks to a subagent on another model, and each task records why
-                it was handed off, how long it ran, what it cost and which files
-                it changed.
-              </li>
-              <li>
-                <b>Capability harness</b>
-                An on-device intent classifier picks one of fourteen intents
-                with no network call and sets the route. The tool schema is
-                built only from the permissions enabled, and destructive tools
-                always ask for confirmation against the real argument JSON.
-              </li>
-              <li>
-                <b>Small models, full harness</b>
-                Local models are probed for tool-calling support on first launch
-                and given a focused tool subset that protects the server's
-                prefix cache, so gemma-4-e2b in LM Studio runs the full harness
-                with no API key and no network.
-              </li>
-              <li>
-                <b>Local retrieval with citations</b>
-                Roughly thirty document and source-code formats are indexed into
-                SQLite FTS5 with on-device semantic recall. Answers return
-                cited, and retrieved text is treated as data, never as
-                instructions.
-              </li>
-              <li>
-                <b>Privacy boundary</b>
-                Messages, Notes, Mail and Contacts never reach a cloud model.
-                The rule is enforced where every provider's tool results
-                converge, so it holds for providers that do not exist yet.
-              </li>
-            </ul>
-
-            <details class="deep">
-              <summary>
-                Engineering deep dive<span
-                  >harness, small models, retrieval, privacy, distribution ·
-                  diagrams, screenshots and a second demo</span
-                >
-              </summary>
-              <div class="deep-body">
                 <h4>Capability harness</h4>
                 <div class="split">
                   <div class="split-text">
@@ -581,7 +417,7 @@ prompt
                         The scarce resource is prefill, the tokens a model must
                         read before it can answer. For offline-local providers
                         Ghost sends a focused subset of tools chosen from the
-                        prompt rather than the full catalogue of eighty, then
+                        prompt rather than the full catalogue, then
                         reuses that subset every round, because changing it
                         mid-loop would invalidate the server's cache of the
                         already-processed prefix and cost more than it saves.
@@ -770,51 +606,44 @@ tool result
                     Licensing runs on AWS Lambda and DynamoDB behind Stripe,
                     issuing signed grants the client verifies offline.
                   </li>
-                  <li>
-                    Project metrics are regenerated by CI on every push rather
-                    than typed by hand: the registered tool count and the
-                    intent and risk-tier counts, published as a
-                    generated METRICS.md so the numbers cannot drift from the
-                    code.
-                  </li>
                 </ul>
               </div>
             </details>
           </article>
 
-          <!-- ── smaller shipped work ──────────────────────────── -->
-          <h3>Also shipped</h3>
-          <dl class="spec">
-            <div>
-              <dt>Programming Fundamentals and AI</dt>
-              <dd>
-                A terminal curriculum for C, Python, Java and AI engineering
-                principles: 244 lessons that grade by compiling and running your
-                code and showing the real compiler error and an output diff,
-                rather than pattern-matching your source. Works offline; the AI
-                layer explains but can never change whether an exercise passed.
-                Private repository, and I am glad to demo it.
-              </dd>
-            </div>
-          </dl>
-          </div>
-        </section>
+          <article>
+            <h3>Programming Fundamentals and AI</h3>
+            <p class="lead">
+              A terminal curriculum for C, Python, Java and AI engineering
+              principles: 244 lessons that grade by compiling and running your code.
+              Works offline, and the AI layer explains but can never change whether an
+              exercise passed. Private repository; I am glad to demo it.
+            </p>
+          </article>
+        </div>
+      </section>
 
-        <!-- ── Research ──────────────────────────────────────── -->
-        <section id="research">
-          <header class="section-head">
-            <h2>Research</h2>
-          </header>
-          <div class="section-body">
+      <!-- ── Research ──────────────────────────────────────── -->
+      <section id="research">
+        <h2>Research</h2>
+        <div class="section-body">
           <article id="pose-lora">
-          <h3 class="project">Cross-resolution distillation for 3D human pose</h3>
-          <p class="lead">
-            A three-person CS5100 team project. Shrinking the input image makes Fast SAM 3D Body, a 1.29-billion-weight 3D human
-            pose model, up to 3.9 times faster on batched video, but less
-            accurate. We asked how much of that lost accuracy cheap training can
-            win back without adding anything to the model at inference.
-          </p>
-
+            <h3>Cross-resolution distillation for 3D human pose</h3>
+            <p class="lead">
+              Smaller input images make Fast SAM 3D Body, a 1.29-billion-weight 3D
+              human pose model, up to 3.9 times faster on batched video, but less
+              accurate. Training 0.56% of the weights for about 9 minutes won back 62%
+              to 67% of the lost joint accuracy, adding nothing to the model at
+              inference.
+            </p>
+            <p>
+              A three-person CS5100 team project. I built the results tables from the
+              data and wrote the analysis.
+              <a href="https://github.com/ParkerCai/fast-body-lora" target="_blank" rel="noopener noreferrer">Code, results and weights on GitHub</a>
+            </p>
+            <details class="fold">
+              <summary>Method and results<span>The trade-off, why the first plan failed, what worked, and the team's roles</span></summary>
+              <div class="fold-body">
           <ul class="band band-rows">
             <li>
               <b>The trade</b>
@@ -842,7 +671,6 @@ tool result
               adds no layers at inference.
             </li>
           </ul>
-
           <figure class="wide-figure">
             <a href="assets/img/pose-lora-method.png">
             <img
@@ -860,19 +688,7 @@ tool result
               model's own keypoints. Diagram from the team report.
             </figcaption>
           </figure>
-
           <dl class="spec">
-            <div>
-              <dt>Code</dt>
-              <dd>
-                <a
-                  href="https://github.com/ParkerCai/fast-body-lora"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >Code, results, weights and demo videos on GitHub</a
-                >
-              </dd>
-            </div>
             <div>
               <dt>Course</dt>
               <dd>
@@ -897,17 +713,24 @@ tool result
               </dd>
             </div>
           </dl>
+              </div>
+            </details>
           </article>
 
           <article>
-          <h3 class="project">Huffman coding, analyzed end to end</h3>
-          <p class="lead">
-            A CS5008 research paper on Huffman coding: the optimality proof, a
-            from-scratch Python implementation, and experiments testing the
-            theory's predictions against measured behavior, including the places
-            where they break.
-          </p>
-
+            <h3>Huffman coding, analyzed end to end</h3>
+            <p class="lead">
+              A CS5008 paper with the optimality proof, a from-scratch Python
+              implementation, and experiments that test the theory. Cost per character
+              settles to a constant, as predicted, and below roughly a thousand
+              characters the "compressed" file is larger than the original.
+            </p>
+            <p>
+              <a href="https://github.com/ryuhemingway/Lossless-Data-Compression-Research---Huffman-Coding-Algorithm" target="_blank" rel="noopener noreferrer">Paper, code and experiments on GitHub</a>
+            </p>
+            <details class="fold">
+              <summary>Analysis and charts<span>Complexity, measured timings, and the two failure modes</span></summary>
+              <div class="fold-body">
           <div class="split split-intro">
             <div class="split-text">
               <ul>
@@ -968,19 +791,7 @@ tool result
               </figure>
             </div>
           </div>
-
           <dl class="spec">
-            <div>
-              <dt>Paper</dt>
-              <dd>
-                <a
-                  href="https://github.com/ryuhemingway/Lossless-Data-Compression-Research---Huffman-Coding-Algorithm"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >Paper, implementation, experiments and figures on GitHub</a
-                >
-              </dd>
-            </div>
             <div>
               <dt>Course</dt>
               <dd>
@@ -996,186 +807,148 @@ tool result
               </dd>
             </div>
           </dl>
+              </div>
+            </details>
           </article>
-          </div>
-        </section>
+        </div>
+      </section>
 
-        <!-- ── Skills ──────────────────────────────────────────── -->
-        <section id="skills">
-          <header class="section-head">
-            <h2>Skills</h2>
-          </header>
-          <div class="section-body">
-          <dl class="spec">
+      <!-- ── Skills ──────────────────────────────────────────── -->
+      <section id="skills">
+        <h2>Skills</h2>
+        <div class="section-body">
+          <dl class="rows">
             <div>
-              <dt>Languages</dt>
-              <dd>Swift, Python, Java, JavaScript, SQL, C, HTML and CSS</dd>
+              <dt>Languages and frameworks</dt>
+              <dd>
+                Swift, Python, Java, JavaScript, SQL, C, HTML and CSS. SwiftUI, AppKit,
+                React, PostgreSQL, SQLite, pytest, Swift Testing. Data structures and
+                algorithms, complexity analysis, data compression, object-oriented
+                design, async/await concurrency
+              </dd>
             </div>
             <div>
               <dt>LLM and agentic AI</dt>
               <dd>
-                LLM tool calling and function-call harnesses, agentic AI
-                workflows, structured output under JSON schema validation, model
-                routing and provider abstraction across hosted APIs and on-device inference, prompt engineering, Anthropic Claude, Gemini and DeepSeek APIs,
-                LM Studio and Ollama
+                LLM tool calling and function-call harnesses, agentic AI workflows,
+                structured output under JSON schema validation, model routing and
+                provider abstraction across hosted APIs and on-device inference, prompt
+                engineering. Anthropic Claude, Gemini and DeepSeek APIs, LM Studio,
+                Ollama
               </dd>
             </div>
             <div>
-              <dt>Retrieval and RAG</dt>
+              <dt>RAG and evaluation</dt>
               <dd>
-                Retrieval-augmented generation, multi-format document ingestion,
-                sentence-aware chunking, inverted indexes, BM25 ranking, SQLite
-                FTS5 full-text search, embeddings and semantic search,
-                incremental index sync, entity resolution
-              </dd>
-            </div>
-            <div>
-              <dt>Evaluation and reliability</dt>
-              <dd>
-                Evaluation and test harnesses, held-out test sets, precision and
-                recall, human-in-the-loop review queues, permission gating and
-                risk tiering, prompt-injection boundaries, data-residency
-                constraints, CI-enforced test suites
-              </dd>
-            </div>
-            <div>
-              <dt>Frameworks</dt>
-              <dd>
-                SwiftUI, AppKit, React, SQLite with FTS5, PostgreSQL, Swift Testing, pytest, async/await concurrency
+                Multi-format document ingestion, sentence-aware chunking, inverted
+                indexes, BM25 ranking, FTS5 full-text search, embeddings and semantic
+                search, incremental index sync, entity resolution. Evaluation harnesses,
+                held-out test sets, precision and recall, human-in-the-loop review queues,
+                permission gating and risk tiering, prompt-injection boundaries,
+                data-residency constraints, CI-enforced test suites
               </dd>
             </div>
             <div>
               <dt>Platforms</dt>
               <dd>
-                macOS (code signing, notarization, Sparkle updates), AWS (Lambda, DynamoDB, S3, CloudFront), serverless architecture, REST APIs, Stripe, Git and GitHub, GitHub Actions CI/CD, Unix and Linux
-              </dd>
-            </div>
-            <div>
-              <dt>Foundations</dt>
-              <dd>
-                Data structures and algorithms, complexity analysis, data
-                compression, object-oriented design, systems thinking
+                AWS (Lambda, DynamoDB, S3, CloudFront), serverless architecture, REST
+                APIs, Stripe, Git and GitHub, GitHub Actions CI/CD, Unix and Linux,
+                macOS code signing and notarization
               </dd>
             </div>
           </dl>
-          </div>
-        </section>
+        </div>
+      </section>
 
-        <!-- ── Education and background ────────────────────────── -->
-        <section id="background">
-          <header class="section-head">
-            <h2>Education &amp; background</h2>
-          </header>
-          <div class="section-body">
-
-          <div class="split split-background">
-            <div class="split-text">
-              <dl class="spec spec-tight">
-                <div>
-                  <dt>2025–2028</dt>
-                  <dd>
-                    <strong>Northeastern University</strong>, Silicon Valley: MS
-                    Computer Science, Align program, GPA 3.61. Graduating April 2028. Coursework in data structures and algorithms, object-oriented design, discrete structures, database management systems and foundations of artificial intelligence, with a <a href="#pose-lora">team research project on 3D human pose estimation</a>. Algorithms and computer/human interaction follow in spring 2027.
-                  </dd>
-                </div>
-                <div>
-                  <dt>2023–2024</dt>
-                  <dd>
-                    <strong>St. George's University School of Medicine</strong>:
-                    completed the first year of the MD program before moving to
-                    computer science.
-                  </dd>
-                </div>
-                <div>
-                  <dt>2021–2022</dt>
-                  <dd>
-                    <strong>UCSF Benioff Children's Hospital Oakland</strong>:
-                    medical scribe, pediatric orthopedics. Documented 800+ hours
-                    of clinical encounters, wrote documentation protocols
-                    adopted across the scribe team, trained three incoming
-                    scribes.
-                  </dd>
-                </div>
-                <div>
-                  <dt>2019–2022</dt>
-                  <dd>
-                    <strong>American Red Cross</strong>, Disaster Action Team:
-                    disaster relief volunteer, emergency response logistics and
-                    case tracking across multiple deployments.
-                  </dd>
-                </div>
-                <div>
-                  <dt>2017–2021</dt>
-                  <dd>
-                    <strong>The Ohio State University</strong>: BA Psychology. Dean's List, Fall 2020.
-                  </dd>
-                </div>
-                <div>
-                  <dt>2015</dt>
-                  <dd>
-                    <strong>Operation Smile</strong>, Bangkok: event organizer.
-                    Raised $30,000+ for cleft palate surgeries.
-                  </dd>
-                </div>
-              </dl>
+      <!-- ── Education and background ────────────────────────── -->
+      <section id="background">
+        <h2>Education</h2>
+        <div class="section-body">
+          <article>
+            <div class="entry">
+              <h3>MS Computer Science</h3>
+              <p class="dates">2025 to April 2028</p>
+              <p class="org">Northeastern University <span>Silicon Valley, Align program, GPA 3.61</span></p>
             </div>
-            <div class="split-aside">
-              <h3>Why leave medicine for CS?</h3>
-              <p>
-                I believe AI engineering is where the next big improvements in
-                people's lives will come from, in medicine and well beyond it. I
-                left medical school to learn how to build those systems, and to
-                help make sure what they do for people is good.
-              </p>
-              <p>
-                I started computer science in September 2025 and shipped a paid,
-                notarized macOS application within the first year.
-              </p>
+            <p class="lead">
+              Coursework in data structures and algorithms,
+              object-oriented design, discrete structures, database management systems
+              and foundations of artificial intelligence, with a
+              <a href="#pose-lora">team research project on 3D human pose</a>.
+              Algorithms and computer/human interaction follow in spring 2027.
+            </p>
+          </article>
+          <article>
+            <div class="entry">
+              <h3>BA Psychology</h3>
+              <p class="dates">2017 to 2021</p>
+              <p class="org">The Ohio State University <span>Dean's List, Fall 2020</span></p>
             </div>
-          </div>
-          </div>
-        </section>
+          </article>
+          <article>
+            <div class="entry">
+              <h3>From medicine to computer science</h3>
+              <p class="dates">2023 to 2024</p>
+              <p class="org">St. George's University School of Medicine <span>First year of the MD program completed</span></p>
+            </div>
+            <p class="lead">
+              I believe AI engineering is where the next big improvements in people's
+              lives will come from, in medicine and well beyond it. I left medical
+              school to learn how to build those systems, and to help make sure what
+              they do for people is good.
+            </p>
+            <p>
+              I started computer science in September 2025 and shipped a paid,
+              notarized macOS application within the first year.
+            </p>
+            <details class="fold">
+              <summary>Earlier work and volunteering<span>UCSF Benioff Children's Hospital, American Red Cross, Operation Smile</span></summary>
+              <div class="fold-body">
+                <dl class="rows">
+                  <div>
+                    <dt>UCSF Benioff Children's Hospital Oakland<span>2021 to 2022</span></dt>
+                    <dd>
+                      Medical scribe, pediatric orthopedics. Documented 800+ hours of
+                      clinical encounters, wrote documentation protocols adopted across
+                      the scribe team, trained three incoming scribes.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>American Red Cross, Disaster Action Team<span>2019 to 2022</span></dt>
+                    <dd>
+                      Disaster relief volunteer, emergency response logistics and case
+                      tracking across multiple deployments.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Operation Smile, Bangkok<span>2015</span></dt>
+                    <dd>
+                      Event organizer. Raised $30,000+ for cleft palate surgeries.
+                    </dd>
+                  </div>
+                </dl>
+              </div>
+            </details>
+          </article>
+        </div>
+      </section>
 
-        <!-- ── Contact ─────────────────────────────────────────── -->
-        <section id="contact">
-          <header class="section-head">
-            <h2>Contact</h2>
-          </header>
-          <div class="section-body">
-          <p>
-            Available for a Summer 2027 internship, and glad to talk before then
-            about harnesses, retrieval (RAG), evaluation, or getting local
-            models to do useful work.
+      <!-- ── Contact ─────────────────────────────────────────── -->
+      <section id="contact">
+        <h2>Contact</h2>
+        <div class="section-body">
+          <p class="lead">
+            Available for a Summer 2027 internship, and glad to talk before then about
+            harnesses, retrieval (RAG), evaluation, or getting local models to do
+            useful work.
           </p>
           <p class="actions">
-            <a class="btn btn-primary" href="mailto:hemingwayrb@gmail.com"
-              >hemingwayrb@gmail.com</a
-            >
-            <a
-              class="btn"
-              href="https://linkedin.com/in/ryuhemingway"
-              target="_blank"
-              rel="noopener noreferrer"
-              >LinkedIn</a
-            >
-            <a
-              class="btn"
-              href="assets/Ryu-Hemingway-Resume.pdf"
-              target="_blank"
-              rel="noopener"
-              >Résumé (PDF)</a
-            >
+            <a class="btn btn-primary" href="mailto:hemingwayrb@gmail.com">hemingwayrb@gmail.com</a>
+            <a class="btn" href="assets/Ryu-Hemingway-Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a>
+            <span class="pair"><a class="plain" href="https://linkedin.com/in/ryuhemingway" target="_blank" rel="noopener noreferrer">LinkedIn</a> <a class="plain" href="https://github.com/ryuhemingway" target="_blank" rel="noopener noreferrer">GitHub</a></span>
           </p>
-          </div>
-        </section>
-      </main>
-    </div>
-
-    <footer>
-      <div class="footer-inner">
-        <p>Ryu Hemingway · San Jose, CA</p>
-        <p><a href="mailto:hemingwayrb@gmail.com">hemingwayrb@gmail.com</a></p>
-      </div>
-    </footer>
+        </div>
+      </section>
+    </main>
   </body>
 </html>

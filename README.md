@@ -6,11 +6,11 @@ Static and hand-written. No framework, no build step, no JavaScript, no tracking
 
 ```
 index.html      the whole page
-styles.css      the whole design: tokens, the rail, plates and tags, print, ~1,000 lines
+styles.css      the whole design: tokens, the hero, rows and folds, print
 favicon.svg
 assets/
   Ryu-Hemingway-Resume.pdf
-  img/          Ghost screenshots, cropped to the app window (jpg + webp),
+  img/          the hero black hole (webp at two sizes, jpg fallback), Ghost screenshots, cropped to the app window (jpg + webp),
                 two figures from the Huffman coding research paper (png),
                 the method diagram from the CS5100 pose-distillation report (png)
   fonts/        Zen Kaku Gothic New 400, 500 and 700, latin woff2 subsets
@@ -25,32 +25,35 @@ Screenshots ship as `<picture>` with a WebP source and a JPEG fallback. The demo
 
 ## Page order
 
-Ordered for a recruiter's first skim, with the engineering detail further down:
+Ordered for a recruiter's first skim, with the engineering detail folded behind `<details>`:
 
-1. Name, role, degree and specialty, availability and graduation, and all five actions on the
-   left of the rail; Ghost on a white plate with its kraft spec tag on the right. All of it fits
-   the first viewport at 1440×900 and 1280×800. A sticky top bar carries the section links and the résumé
-2. Experience, job title first (Leadway, then Integrated Agentics)
-3. Projects: Ghost summary, demo, four highlights, then the full engineering deep dive in a
-   `<details>` block, which saves about 3,000 px of scrolling
-4. Research, Skills, Education & background, Contact
+1. Name, role, degree and specialty, availability and graduation, the résumé and contact actions, and
+   one line of proof, all in the first screen at 1440×900 and 1280×800
+2. Experience: job title, employer and dates first (Leadway, then Integrated Agentics)
+3. Projects: Ghost summary, screenshot, the 30-second video and four highlights; the full engineering
+   deep dive, the Milky Way demo and the small-model section are folded
+4. Research: the main result and a link for each project; method, charts and setup are folded
+5. Skills, Education (earlier work and volunteering folded), Contact
 
 ## Type and layout
 
-The look is a plain-goods catalogue (redesigned 18 December 2026, replacing the dark night-sky
-theme): a recycled-card ground (`#f6f5f1`), work shown on white plates with a hairline rule,
-specs on kraft hang tags (`#c9b08a`), near-black ink with two quieter steps, and one wine red
-(`#8a1c2b`) for links and focus. It is flat by rule: no shadows, glows, gradients or blur.
+The look is Interstellar, the film (redesigned 30 December 2026, replacing the light plain-goods
+catalogue): one black hole on true black (`#000`), warm off-white text, and one accent, the gold of
+the accretion disc (`#e9b872`), for links, focus and fold marks. There is no starfield, no cards and
+no JavaScript, and the copy makes no space jokes.
+
+The black hole is not a photo or a film still. It is ray-traced locally: light paths are bent around a
+non-rotating black hole and past a thin disc, then colour-graded to fade to exact black at every edge,
+so it has no visible frame. The page background must stay `#000` for that to hold. On wide screens the
+picture hangs from the right edge of the text column, so the disc has dimmed before it reaches the
+words (at least 8:1 contrast from 1001 px up); at 1000 px and below it moves above the name.
 
 One face, Zen Kaku Gothic New, sets everything; it is self-hosted from `assets/fonts/` with
 `font-display: swap`, so the page makes no third-party request. Its latin subset has no Θ or ≤,
-which fall back to `system-ui`; it also has no tabular figures, so spec values are right-aligned.
-The request-path diagrams use the system monospace.
+which fall back to `system-ui`. The request-path diagrams use the system monospace.
 
-Everything hangs from one off-centre rail at 30% of the column (`--rail` in `styles.css`): section
-titles sit left of it and stick while their section scrolls; content sits right of it. Below
-980 px the rail folds into one column and the Ghost tag drops below its plate. The one motion is
-the hero tag settling on its string once on load, off under `prefers-reduced-motion`.
+The one motion is the black hole brightening once on load, off under `prefers-reduced-motion`.
+Print is dark on white without the picture, and includes only the folds that are open.
 
 ## Run it locally
 
@@ -72,20 +75,17 @@ Live at `https://ryuhemingway.github.io` within a minute or two. After that, upd
 
 ## Keeping it honest
 
-Every number on the page traces to something checkable. Most come from `METRICS.md` in the Ghost
-repo, which `script/metrics.sh` generates from the working tree; the rest are re-derived by the
-commands below. Exact counts are used where a generated source exists (`80` tools). Ghost's line
+Every number on the page traces to something checkable, using the checks below. Counts come from the source tree where one exists. Ghost's line
 and test counts were removed from the page on 18 December 2026 at Ryu's request; do not restore them.
 Last re-derived **29 September 2026** against Ghost 4.0.0. 4.0.0 shipped from an uncommitted
 working tree, so there is no commit hash to cite; re-derive against the next release commit.
 
 | Claim                                                                                     | How to re-check                                                                                                                                                                                             |
 | ----------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 80 tools                                                                                  | `manifest("ghost_*"` entries in `Sources/Ghost/Services/GhostCapabilityHarness.swift`. Count the manifest, not `ghost_*` string literals, which include aliases and references and come to 88               |
+| 80+ tools | the tool descriptors in `Sources/Ghost/Models/GhostToolRegistry.swift`, one `ghost_*` name each: 82 on 30 December 2026. Say "tools", not "permission-gated tools": 72 sit behind a capability switch and 10 use the `.dedicated` gate (on-device memory, checklist, index search). The registry replaced the old `manifest("ghost_*")` list, so `script/metrics.sh` no longer finds them |
 | 20+ paying customers; every release since 2.0 traces to a user-reported issue | Ryu's own licensing and support records (Stripe, release notes in `ryuhemingway/Ghost-App`). Not re-derivable from a public source: confirm with Ryu before changing either figure |
 | 8 providers + BYO CLI                                                                     | cases in `Sources/Ghost/Models/GhostProvider.swift`                                                                                                                                                         |
-| Version 4.0.0, September 2026                                                             | `VERSION` in the Ghost repo; `gh release list --repo ryuhemingway/Ghost-App`                                                                                                                                |
-| 14 intent kinds, 4 risk tiers, CI-regenerated metrics                                     | the "Intent kinds" and "Tool risk tiers" rows of Ghost's `METRICS.md`, produced by `script/metrics.sh`. Line coverage currently reports `n/a` and is no longer claimed on the page                          |
+| 14 intent kinds, 4 risk tiers | the cases of `GhostIntentKind`, and of `Risk` in `GhostCapabilityHarness.swift`. The page no longer says CI regenerates the metrics (removed 30 December 2026): Ghost's `script/metrics.sh` looks for the old tool list and finds none, so `METRICS.md` is out of date |
 | ~250 ms of blocked UI before retrieval moved off the main thread                          | self-measured during the 2026-08 daily-use audit; **no generated source in the Ghost repo** — do not move this figure onto the résumé or anywhere it would be read as a re-derived metric                   |
 | Roughly thirty document and source-code formats                                           | `readableExtensions` in `Sources/Ghost/Services/GhostDocumentText.swift` (32 as of Ghost 4.0.0)                                                                                                             |
 | Graduating April 2028                                                                     | Northeastern program record                                                                                                                                                                                 |
@@ -96,7 +96,10 @@ working tree, so there is no commit hash to cite; re-derive against the next rel
 | Small-model claims (schema narrowing, KV-prefix reuse, streaming fallback, vision gating) | `GhostLocalToolSelector` and `DirectAPIClient+ToolLoops.swift` in the Ghost source                                                                                                                          |
 | gemma-4-e2b, no API key, no network                                                       | the golden retriever demo in the Ghost README, filmed on LM Studio                                                                                                                                          |
 
-If Ghost changes, update the proof row at the top of `index.html`, the Ghost facts box, and the
+The Ghost version number was removed from the page on 30 December 2026 because it went stale between
+releases.
+
+If Ghost changes, update the proof line at the top of `index.html`, the Ghost summary, and the
 résumé PDF together, so a recruiter
 reading both never sees two different numbers.
 
