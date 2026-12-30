@@ -10,12 +10,12 @@ styles.css      the whole design: tokens, the hero, rows and folds, print
 favicon.svg
 assets/
   Ryu-Hemingway-Resume.pdf
-  img/          the hero black hole (webp at two sizes, jpg fallback), Ghost screenshots, cropped to the app window (jpg + webp),
+  img/          the black hole's still image (webp), the star tiles (svg), Ghost screenshots, cropped to the app window (jpg + webp),
                 two figures from the Huffman coding research paper (png),
                 the method diagram from the CS5100 pose-distillation report (png)
   fonts/        Zen Kaku Gothic New 400, 500 and 700, latin woff2 subsets
                 (~29 KB together), self-hosted, OFL licensed
-  media/        the 30-second Ghost video (with sound) and two silent demos:
+  media/        the orbiting black hole loop, the 30-second Ghost video (with sound) and two silent demos:
                 Milky Way (tool action) and golden retriever (local small model),
                 each behind a poster frame
 ```
@@ -38,22 +38,32 @@ Ordered for a recruiter's first skim, with the engineering detail folded behind 
 ## Type and layout
 
 The look is Interstellar, the film (redesigned 30 December 2026, replacing the light plain-goods
-catalogue): one black hole on true black (`#000`), warm off-white text, and one accent, the gold of
-the accretion disc (`#e9b872`), for links, focus and fold marks. There is no starfield, no cards and
-no JavaScript, and the copy makes no space jokes.
+catalogue): one black hole in a midnight sky (`#162039`) with small stars that twinkle slowly, warm
+off-white text, and one accent, the gold of the accretion disc (`#f2c37e`), for links, focus and fold
+marks. There are no cards and no JavaScript, and the copy makes no space jokes.
 
 The black hole is not a photo or a film still. It is ray-traced locally: light paths are bent around a
-non-rotating black hole and past a thin disc, then colour-graded to fade to exact black at every edge,
-so it has no visible frame. The page background must stay `#000` for that to hold. On wide screens the
-picture hangs from the right edge of the text column, so the disc has dimmed before it reaches the
-words (at least 8:1 contrast from 1001 px up); at 1000 px and below it moves above the name.
+non-rotating black hole and past a thin disc that orbits faster near the centre. It ships as a 12-second
+seamless loop (AV1 under 1 MB, H.264 fallback) over a still image. The file is light on exact black and
+`.disc` is screened over the sky, so only the light shows; `.shadow` beneath it hides the stars behind
+the hole. Keep both out of any wrapper that has a transform, opacity or z-index, or the blend breaks.
+
+As the page scrolls, the black hole shrinks into its own column on the right and stays there, and each
+block of content is pulled into it as it leaves the top of the screen. On narrow screens it settles
+under the top bar and blocks are drawn up into it. This is all CSS (`animation-timeline`), so it runs
+backwards on scrolling up. Browsers without scroll timelines, and anyone who prefers reduced motion,
+get the still image and a page that scrolls normally. `--edge` is the line where content lets go;
+`scroll-padding-top` keeps linked headings below it.
+
+The stars are five small SVG tiles: one fixed field and four that fade at different speeds (6.5 to 11
+seconds). Text carries a halo in the sky colour so a star never reads as punctuation.
 
 One face, Zen Kaku Gothic New, sets everything; it is self-hosted from `assets/fonts/` with
 `font-display: swap`, so the page makes no third-party request. Its latin subset has no Θ or ≤,
 which fall back to `system-ui`. The request-path diagrams use the system monospace.
 
-The one motion is the black hole brightening once on load, off under `prefers-reduced-motion`.
-Print is dark on white without the picture, and includes only the folds that are open.
+All of the motion stops under `prefers-reduced-motion`.
+Print is dark on white without the picture or stars, and includes only the folds that are open.
 
 ## Run it locally
 

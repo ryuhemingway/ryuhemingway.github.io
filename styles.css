@@ -1,6 +1,6 @@
 /* ryuhemingway.github.io
-   One ray-traced black hole on true black; everything else stays quiet.
-   One typeface, one accent (the gold of the disc), no cards, no JavaScript. */
+   One ray-traced black hole in a midnight sky with a few slow stars; everything
+   else stays quiet. One typeface, one accent (the gold of the disc), no JavaScript. */
 
 /* ── type ───────────────────────────────────────────────── */
 
@@ -27,12 +27,12 @@
 
 :root {
   color-scheme: dark;
-  --space: #000; /* must stay exact black: the hero image fades to it */
-  --light: #f5ede0; /* headings and what matters most */
-  --text: #bdb4a6; /* reading text */
-  --quiet: #958c7e; /* dates and captions */
-  --gold: #e9b872; /* links, focus and the fold marks */
-  --rule: #2b2620;
+  --space: #162039; /* midnight; the hero image is screened over it */
+  --light: #fbf5ea; /* headings and what matters most */
+  --text: #d9d4cb; /* reading text */
+  --quiet: #b4b7c0; /* dates and captions */
+  --gold: #f2c37e; /* links, focus and the fold marks */
+  --rule: #334061;
 
   --sans: "Zen Kaku Gothic New", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -40,6 +40,24 @@
   --gutter: clamp(1.25rem, 5vw, 4.5rem);
   --bar: 4.25rem;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* page edges, and the column on the right that the black hole keeps to itself */
+  --x0: calc(max(0px, (100vw - var(--page) - 2 * var(--gutter)) / 2) + var(--gutter));
+  --side: clamp(11rem, 19vw, 17rem);
+  --gap: clamp(2rem, 4vw, 4rem);
+  --content-end: calc(100vw - var(--x0) - var(--side) - var(--gap));
+
+  /* the picture in the hero: width and centre. It hangs from the right edge of the
+     text, so at every width the disc has dimmed before it reaches the words */
+  --w: max(76vw, 54rem);
+  --cx: calc(var(--x0) + 33rem + 0.37 * var(--w));
+  --cy: calc(var(--bar) + min(100svh - var(--bar), 60rem) / 2 - 0.0185 * var(--w));
+
+  /* where it settles once the page scrolls, and the line where content lets go */
+  --s: 0.42;
+  --hx: calc(100vw - var(--x0) - var(--side) / 2);
+  --hy: 14rem;
+  --edge: 6rem;
 }
 
 /* ── base ───────────────────────────────────────────────── */
@@ -52,8 +70,8 @@
 html {
   background: var(--space);
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--bar) + 1.5rem);
-  scrollbar-color: #4a4137 var(--space);
+  scroll-padding-top: 8.5rem; /* linked headings land below the line where they let go */
+  scrollbar-color: #4b5875 var(--space);
   -webkit-text-size-adjust: 100%;
 }
 body {
@@ -61,6 +79,12 @@ body {
   color: var(--text);
   font: 400 1.0625rem/1.7 var(--sans);
   -webkit-font-smoothing: antialiased;
+  /* a halo of sky around every word, so a star never reads as punctuation */
+  --halo: var(--space);
+  text-shadow: 2px 0 1.5px var(--halo), -2px 0 1.5px var(--halo), 0 2px 1.5px var(--halo),
+    0 -2px 1.5px var(--halo), 1.5px 1.5px 1.5px var(--halo), -1.5px 1.5px 1.5px var(--halo),
+    1.5px -1.5px 1.5px var(--halo), -1.5px -1.5px 1.5px var(--halo), 3.5px 0 1.5px var(--halo),
+    -3.5px 0 1.5px var(--halo), 0 0 0.4em var(--halo), 0 0 0.4em var(--halo);
 }
 ::selection {
   background: var(--gold);
@@ -105,13 +129,16 @@ strong {
 a {
   color: var(--gold);
   text-decoration-thickness: 1px;
-  text-decoration-color: rgb(233 184 114 / 0.45);
+  text-decoration-color: rgb(242 195 126 / 0.45);
   text-underline-offset: 0.24em;
   transition: color 0.2s var(--ease), text-decoration-color 0.2s var(--ease);
 }
 a:hover {
   color: var(--light);
   text-decoration-color: currentColor;
+}
+main a:not(.btn) {
+  text-shadow: none; /* Safari draws the underline far below a word that has the halo */
 }
 :focus-visible {
   outline: 2px solid var(--gold);
@@ -131,13 +158,58 @@ a:hover {
   top: 1rem;
 }
 
+/* ── the sky: a fixed field, and four layers that twinkle out of step ── */
+
+.stars,
+.stars i {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: url("assets/img/stars-0.svg") 50% 0;
+}
+.stars i {
+  position: absolute;
+  opacity: 0.6;
+}
+.stars i:nth-child(1) {
+  background-image: url("assets/img/stars-1.svg");
+}
+.stars i:nth-child(2) {
+  background-image: url("assets/img/stars-2.svg");
+}
+.stars i:nth-child(3) {
+  background-image: url("assets/img/stars-3.svg");
+}
+.stars i:nth-child(4) {
+  background-image: url("assets/img/stars-4.svg");
+}
+
 /* ── top bar ────────────────────────────────────────────── */
 
 .topbar {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: linear-gradient(#000 82%, transparent);
+}
+.topbar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(var(--space) 82%, transparent);
+}
+@supports (animation-timeline: scroll()) {
+  /* clear over the stars at the top of the page, solid once text scrolls under it */
+  .topbar::before {
+    animation: settle linear both;
+    animation-timeline: scroll();
+    animation-range: 0 7rem;
+  }
+  @keyframes settle {
+    from {
+      opacity: 0;
+    }
+  }
 }
 .topbar-inner {
   max-width: calc(var(--page) + 2 * var(--gutter));
@@ -179,22 +251,37 @@ a:hover {
   display: grid;
   align-items: center;
   overflow: clip;
-  padding: 1rem 0 3rem;
+  padding: 4.5rem 0 3rem; /* keeps the name below the line where content lets go */
 }
-.hole img {
-  /* hung from the right edge of the text column, so at every width the near
-     end of the disc has dimmed before it reaches the words */
-  --w: max(76vw, 54rem);
-  --copy-end: calc(
-    max(0px, (100% - var(--page) - 2 * var(--gutter)) / 2) + var(--gutter) + 33rem
-  );
+.shadow,
+.disc {
   position: absolute;
-  top: 50%;
-  left: calc(var(--copy-end) - 0.13 * var(--w));
+  z-index: -1;
+  left: calc(var(--cx) - 0.5 * var(--w));
+  top: calc(var(--cy) - var(--bar) - 0.3125 * var(--w));
   width: var(--w);
   max-width: none;
-  translate: 0 -53%;
+  height: auto;
+  aspect-ratio: 8 / 5;
+  pointer-events: none;
+}
+.shadow {
+  /* nothing shines through it, so it hides the sky and its stars */
+  background: radial-gradient(
+    circle,
+    #000 calc(0.116 * var(--w)),
+    transparent calc(0.132 * var(--w))
+  );
+}
+.disc {
+  border: 0;
+  border-radius: 0;
+  background: none;
+  mix-blend-mode: screen; /* the film is light on black: keep only the light */
   mask-image: linear-gradient(90deg, transparent 5%, #000 38%);
+}
+.disc::-webkit-media-controls-start-playback-button {
+  display: none; /* iOS in Low Power Mode: show the still, not a play button */
 }
 .hero-copy {
   position: relative;
@@ -243,7 +330,7 @@ h1 {
   align-items: center;
   min-height: 2.85rem;
   padding: 0.5rem 1.35rem;
-  border: 1px solid #5d5448;
+  border: 1px solid #64708f;
   border-radius: 99px;
   color: var(--light);
   font-weight: 500;
@@ -254,6 +341,10 @@ h1 {
 }
 .btn:hover {
   border-color: var(--light);
+}
+.btn-primary,
+.skip {
+  text-shadow: none;
 }
 .btn-primary {
   background: var(--light);
@@ -273,23 +364,26 @@ h1 {
   gap: 1.1rem;
 }
 
-/* ── sections: name on the left, content on the right ───── */
+/* ── sections: content on the left, the black hole's column on the right ── */
 
+main {
+  overflow-x: clip; /* falling content may swing past the right edge */
+}
 main > section:not(.hero) {
   max-width: calc(var(--page) + 2 * var(--gutter));
   margin: 0 auto;
-  padding: clamp(2.75rem, 5vw, 4.25rem) var(--gutter);
-  display: grid;
-  grid-template-columns: minmax(9rem, 1fr) minmax(0, 3.4fr);
-  gap: 1.75rem clamp(2rem, 4vw, 4rem);
+  padding: clamp(2.75rem, 5vw, 4.25rem) calc(var(--gutter) + var(--side) + var(--gap))
+    clamp(2.75rem, 5vw, 4.25rem) var(--gutter);
 }
 h2 {
-  position: sticky;
-  top: calc(var(--bar) + 0.75rem);
-  align-self: start;
-  font-size: 1.4rem;
-  line-height: 1.3;
-  letter-spacing: -0.01em;
+  margin-bottom: 1.75rem;
+  font-size: clamp(2.1rem, 3.4vw, 2.9rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+article[id] {
+  scroll-margin-top: 5rem;
 }
 .section-body {
   min-width: 0;
@@ -298,8 +392,8 @@ h2 {
   margin-top: clamp(2.75rem, 4vw, 3.5rem);
 }
 h3 {
-  font-size: clamp(1.5rem, 2.3vw, 1.95rem);
-  line-height: 1.2;
+  font-size: clamp(1.4rem, 1.9vw, 1.65rem);
+  line-height: 1.25;
   letter-spacing: -0.022em;
 }
 .entry {
@@ -516,21 +610,28 @@ figcaption {
 /* ── narrow: the picture moves above the name ───────────── */
 
 @media (max-width: 1000px) {
+  :root {
+    /* above the name, cropped by the screen edge; it settles under the top bar */
+    --side: 0px;
+    --gap: 0px;
+    --w: min(150vw, 60rem);
+    --cx: calc(50vw - 0.01 * var(--w));
+    --cy: calc(var(--bar) + 0.215 * var(--w));
+    --s: 0.36;
+    --hx: 50vw;
+    --hy: calc(var(--bar) + 0.075 * var(--w));
+    --edge: calc(var(--hy) + 0.06 * var(--w));
+  }
+  html {
+    scroll-padding-top: calc(var(--edge) + 5rem);
+  }
   .hero {
     display: block;
     min-height: 0;
-    padding: 0 0 2.5rem;
+    padding: calc(0.413 * var(--w)) 0 2.5rem;
   }
-  .hole img {
-    /* in the flow above the name, cropped by the screen edge */
-    position: static;
-    --w: min(150vw, 60rem);
-    height: calc(0.413 * var(--w));
-    margin-left: calc(50% - 0.51 * var(--w));
-    object-fit: cover;
-    object-position: 50% 46%;
-    translate: none;
-    mask-image: linear-gradient(#000 80%, transparent);
+  .disc {
+    mask-image: none;
   }
   .hero-copy {
     margin-top: 0.75rem;
@@ -549,13 +650,6 @@ figcaption {
 @media (max-width: 860px) {
   .nav {
     display: none;
-  }
-  main > section:not(.hero) {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  h2 {
-    position: static;
-    color: var(--gold);
   }
   .entry {
     grid-template-columns: minmax(0, 1fr);
@@ -583,16 +677,161 @@ figcaption {
 /* ── the one authored motion: the light arrives ─────────── */
 
 @media (prefers-reduced-motion: no-preference) {
-  .hole img {
+  .shadow,
+  .disc {
     animation: arrive 2.2s var(--ease) both;
+  }
+  .stars i {
+    animation: twinkle 9s ease-in-out infinite alternate;
+  }
+  .stars i:nth-child(2) {
+    animation-duration: 6.5s;
+    animation-delay: -4s;
+  }
+  .stars i:nth-child(3) {
+    animation-duration: 11s;
+    animation-delay: -7s;
+  }
+  .stars i:nth-child(4) {
+    animation-duration: 7.5s;
+    animation-delay: -2s;
+  }
+  @keyframes twinkle {
+    from {
+      opacity: 0.08;
+    }
+    to {
+      opacity: 1;
+    }
   }
   @keyframes arrive {
     from {
       opacity: 0;
-      scale: 1.06;
     }
   }
 }
+
+/* ── the fall: scrolled content is pulled into the black hole ──────────────
+   Scroll-driven, so it runs backwards when you scroll back up. The picture
+   shrinks into its column and stays; each block lets go as its last lines
+   reach the top (--edge). Browsers without scroll timelines, and anyone who
+   asks for less motion, get a page that simply scrolls. */
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: exit 0% exit 100%) {
+    .shadow,
+    .disc {
+      position: fixed;
+      top: calc(var(--cy) - 0.3125 * var(--w));
+      animation: arrive 2.2s var(--ease) both, settle-in linear both;
+      animation-timeline: auto, scroll(root);
+      animation-range: normal, 0 24rem;
+    }
+    @keyframes settle-in {
+      to {
+        translate: calc(var(--hx) - var(--cx)) calc(var(--hy) - var(--cy));
+        scale: var(--s);
+      }
+    }
+
+    .hero-copy > *,
+    h2,
+    .section-body > p,
+    article > :is(h3, p, .entry, .demo, .fold:not([open])),
+    .ghost-intro > div > *,
+    .window,
+    .rows > div,
+    .fold[open] > summary,
+    .fold-body > :is(h4, p, figure),
+    .fold-body li,
+    .fold-body .spec > div,
+    .split-figures > figure {
+      --fall-x: calc(var(--hx) - var(--x0) - 50%);
+      transform-origin: 50% 100%;
+      animation: fall linear both;
+      animation-timeline: view(block var(--edge) 0px);
+      animation-range: exit calc(100% - 9rem) exit 100%;
+    }
+    .window,
+    .split-figures > figure {
+      --fall-x: calc(var(--hx) - var(--content-end) + 50%);
+    }
+    .hero-copy > h1 {
+      animation-range: exit calc(100% - 6rem) exit 100%; /* still at rest on a short laptop */
+    }
+    @keyframes fall {
+      0% {
+        animation-timing-function: cubic-bezier(0.55, 0, 0.9, 0.7);
+      }
+      50% {
+        translate: calc(0.24 * var(--fall-x)) calc(0.04 * (var(--hy) - var(--edge)));
+        rotate: 2deg;
+        scale: 0.78 0.74;
+        animation-timing-function: linear;
+      }
+      80% {
+        translate: calc(0.74 * var(--fall-x)) calc(0.5 * (var(--hy) - var(--edge)));
+        rotate: 12deg;
+        scale: 0.36 0.32;
+        opacity: 1;
+        animation-timing-function: cubic-bezier(0.2, 0.4, 0.6, 1);
+      }
+      100% {
+        translate: var(--fall-x) calc(var(--hy) - var(--edge));
+        rotate: 40deg;
+        scale: 0.02 0.03;
+        opacity: 0;
+      }
+    }
+
+    @media (max-width: 1000px) {
+      /* the hole sits straight above the text here, so a block does not swing
+         across: its top stays at the line and it is drawn up through it */
+      .shadow,
+      .disc {
+        animation-range: normal, 0 11rem;
+      }
+      .hero-copy > *,
+      h2,
+      .section-body > p,
+      article > :is(h3, p, .entry, .demo, .fold:not([open])),
+      .ghost-intro > div > *,
+      .window,
+      .rows > div,
+      .fold[open] > summary,
+      .fold-body > :is(h4, p, figure),
+      .fold-body li,
+      .fold-body .spec > div,
+      .split-figures > figure {
+        --fall-x: calc(var(--hx) - var(--x0) - 50%);
+        transform-origin: 50% 0;
+        animation-name: rise;
+        animation-range: exit min(0%, 100% - 5rem) exit 100%;
+      }
+      @keyframes rise {
+        45% {
+          translate: calc(0.12 * var(--fall-x)) 45%;
+          scale: 0.86 0.55;
+          rotate: 0deg;
+          opacity: 1;
+        }
+        80% {
+          translate: calc(0.6 * var(--fall-x)) 80%;
+          scale: 0.4 0.2;
+          rotate: 4deg;
+          opacity: 0.9;
+        }
+        100% {
+          translate: var(--fall-x) calc(100% + var(--hy) - var(--edge));
+          scale: 0.03 0.02;
+          rotate: 30deg;
+          opacity: 0;
+        }
+      }
+    }
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -618,10 +857,14 @@ figcaption {
   }
   body {
     font-size: 10.5pt;
+    text-shadow: none;
   }
   .topbar,
+  .stars,
   .skip,
   .hole,
+  .shadow,
+  .disc,
   .actions,
   .demo,
   video,
@@ -632,14 +875,17 @@ figcaption {
   .hero {
     display: block;
     min-height: 0;
+    padding: 0;
   }
   main > section:not(.hero) {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.75rem;
-    padding-block: 1.25rem;
+    padding: 1.25rem var(--gutter);
+  }
+  main * {
+    animation: none !important;
   }
   h2 {
-    position: static;
+    margin-bottom: 0.6rem;
+    font-size: 17pt;
   }
   .rows > div {
     break-inside: avoid;

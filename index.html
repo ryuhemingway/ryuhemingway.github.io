@@ -10,7 +10,7 @@
     />
     <meta name="author" content="Ryu Hemingway" />
     <link rel="canonical" href="https://ryuhemingway.github.io/" />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#162039" />
     <meta name="color-scheme" content="dark" />
 
     <meta property="og:type" content="website" />
@@ -55,14 +55,7 @@
       href="assets/fonts/ZenKakuGothicNew-latin-400.woff2"
       crossorigin
     />
-    <link
-      rel="preload"
-      as="image"
-      type="image/webp"
-      imagesrcset="assets/img/black-hole-1200.webp 1200w, assets/img/black-hole-2400.webp 2400w"
-      imagesizes="(max-width: 1000px) 150vw, 80vw"
-      fetchpriority="high"
-    />
+    <link rel="preload" as="image" type="image/webp" href="assets/img/black-hole.webp" fetchpriority="high" />
     <link rel="stylesheet" href="styles.css" />
 
     <script type="application/ld+json">
@@ -109,6 +102,7 @@
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
+    <div class="stars" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 
     <header class="topbar">
       <div class="topbar-inner">
@@ -128,14 +122,13 @@
     <main id="main">
       <!-- ── Introduction: who, when, proof, résumé, in one screen ── -->
       <section id="statement" class="hero" aria-label="Introduction">
-        <picture class="hole">
-          <source
-            type="image/webp"
-            srcset="assets/img/black-hole-1200.webp 1200w, assets/img/black-hole-2400.webp 2400w"
-            sizes="(max-width: 1000px) 150vw, 80vw"
-          />
-          <img src="assets/img/black-hole-1200.jpg" alt="" width="2400" height="1500" fetchpriority="high" />
-        </picture>
+        <div class="hole" aria-hidden="true">
+          <div class="shadow"></div>
+          <video class="disc" autoplay muted loop playsinline disablepictureinpicture tabindex="-1" poster="assets/img/black-hole.webp" width="1920" height="1200">
+            <source media="(prefers-reduced-motion: no-preference)" src="assets/media/black-hole-av1.mp4" type='video/mp4; codecs="av01.0.12M.08"' />
+            <source media="(prefers-reduced-motion: no-preference)" src="assets/media/black-hole.mp4" type="video/mp4" />
+          </video>
+        </div>
         <div class="hero-copy">
           <h1>Ryu Hemingway</h1>
           <p class="role">Software &amp; AI engineering in San Jose, CA</p>
